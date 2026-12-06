@@ -1,0 +1,179 @@
+// English copy. Other locales mirror these keys exactly (checked at build time).
+// Strings may contain inline HTML. Names of menus, settings and controls use the app's own wording.
+
+export default {
+  meta: {
+    title: 'PeekGlass — Mirror Your iPhone or iPad on Your Mac',
+    alternateName: 'PeekGlass: iPhone Mirror',
+    description:
+      'Mirror an iPhone or iPad on your Mac over USB, inside a realistic device frame. Take presentation-ready screenshots and recordings with backgrounds, padding and shadow. Free, no account, nothing leaves your Mac.',
+    ogTitle: 'PeekGlass — Your iPhone, on your Mac',
+    ogDescription: 'Mirror an iPhone or iPad over USB in a realistic frame, and take screenshots and recordings worth sharing.',
+    ogImageAlt: 'The PeekGlass app icon — two phones, one in front of the other — with the words: PeekGlass, Your iPhone, on your Mac.',
+  },
+
+  common: {
+    skip: 'Skip to content',
+    backToTop: 'PeekGlass, back to top',
+    sections: 'Sections',
+    download: 'Download',
+    appStoreBadge: 'Download on the App Store',
+    language: 'Language',
+    chooseLanguage: 'Choose language',
+    home: 'Home',
+    themeToDark: 'Switch to dark appearance',
+    themeToLight: 'Switch to light appearance',
+  },
+
+  nav: {
+    frames: 'Frames',
+    captures: 'Captures',
+    how: 'How it works',
+    privacy: 'Privacy',
+  },
+
+  hero: {
+    eyebrow: 'PeekGlass for Mac',
+    title: 'Your iPhone.<br /><span class="hero__title-glow">On your Mac.</span>',
+    lede: 'Plug in your iPhone or iPad, and its screen and sound appear on your Mac — in a frame that looks just like the real device. Present it, record it, or take a screenshot worth sharing.',
+    secondary: 'See how it works',
+    meta: 'Free · No account · Nothing to install on your iPhone',
+    macAlt: 'A MacBook showing PeekGlass: an iPhone 17 Pro in a titanium frame in its own window, next to the Appearance settings.',
+  },
+
+  glance: {
+    label: 'PeekGlass at a glance',
+    finishes: 'frame finishes, plus a color of your own',
+    backgrounds: 'colors and gradients for captures',
+    apps: 'apps to install on your iPhone',
+    connections: 'network connections',
+  },
+
+  frames: {
+    eyebrow: 'Frames',
+    title: 'The window is the device.',
+    lede: 'No title bar, no toolbar — just your iPhone or iPad, the way it looks on your desk. Controls appear when you point at it and fade away when you don’t.',
+    ticks: [
+      '<strong>The right shape for every model:</strong> Dynamic Island, notch or Home button, with the real corner radius and proportions — from iPhone SE to iPad Pro.',
+      '<strong>Eight finishes</strong> like the real devices’, a color of your own, or no frame at all.',
+      '<strong>Four sizes:</strong> 50 %, 75 %, pixel for pixel, or real-world size — as big on your display as the device itself.',
+    ],
+    alt: 'PeekGlass Settings, Appearance tab: a preview of an iPhone in its frame, the frame finishes, and the full-screen background.',
+  },
+
+  captures: {
+    eyebrow: 'Captures',
+    title: 'Screenshots worth sharing.',
+    lede: 'Press ⌘S for a screenshot or ⌘R to record. Captures look exactly like the window — or sit on a background of your choice, ready for a slide, a store page or a post.',
+    ticks: [
+      '<strong>Backgrounds:</strong> 16 colors, 16 gradients, a color of your own, or your own picture.',
+      '<strong>Padding, shadow and aspect ratio</strong> — square, 4:5, 16:9 or 9:16 — with a live preview.',
+      '<strong>Recordings in HEVC,</strong> with a transparent background when you keep the frame.',
+    ],
+    alt: 'PeekGlass Settings, Captures tab: a preview of a framed iPhone on a sunset gradient, the background colors and gradients, and the padding, shadow and aspect ratio options.',
+  },
+
+  how: {
+    eyebrow: 'How it works',
+    title: 'Plug in. That’s it.',
+    lede: 'No app on your iPhone, no Wi-Fi, no account. Just the cable you already have.',
+    steps: [
+      {
+        title: 'Connect a cable',
+        body: 'Plug your iPhone or iPad into your Mac with a USB cable that carries data.',
+      },
+      {
+        title: 'Unlock it',
+        body: 'Unlock the device. The first time, allow PeekGlass to use it when your Mac asks.',
+      },
+      {
+        title: 'There it is',
+        body: 'Its screen and sound appear on your Mac, in a window shaped just like the device.',
+      },
+    ],
+  },
+
+  details: {
+    eyebrow: 'Thoughtful details',
+    title: 'A Mac app, through and through.',
+    cards: [
+      {
+        title: 'Several devices at once',
+        body: 'Each connected iPhone or iPad gets its own window. Closed one by mistake? The Window menu brings it back.',
+      },
+      {
+        title: 'Sound included',
+        body: 'Play the device’s sound on your Mac with ⇧⌘M — handy for demos and recordings.',
+      },
+      {
+        title: 'Full screen',
+        body: 'Double-click the device to present it full screen, on a background of your choice.',
+      },
+      {
+        title: 'Keep on top',
+        body: 'Keep the device above your other windows while you work, with ⌥⌘T.',
+      },
+      {
+        title: 'Ready for iPhone Duo',
+        body: 'Fold it and you see the outer display; unfold it and the window grows to the inner one, at the same scale.',
+      },
+      {
+        title: 'Everything from the keyboard',
+        body: 'Shortcuts for screenshots, recordings, sizes and more — and every one of them a right-click away on the device.',
+      },
+    ],
+  },
+
+  privacy: {
+    eyebrow: 'Privacy',
+    title: 'What’s on your iPhone stays on your Mac.',
+    lede: 'PeekGlass collects nothing and sends nothing. It doesn’t connect to the internet at all.',
+    pillars: [
+      { title: 'Only on your Mac', body: 'The picture travels over the cable, straight to PeekGlass. Screenshots and recordings are saved only where you say.' },
+      { title: 'In the App Sandbox', body: 'PeekGlass can only reach the device, your Pictures and Movies folders, and folders you choose yourself.' },
+      { title: 'No account, no tracking', body: 'No sign-up, no analytics, no ads. Plug in and go.' },
+    ],
+    link: 'Read the Privacy Policy',
+  },
+
+  cta: {
+    iconAlt: 'PeekGlass app icon',
+    title: 'Your iPhone,<br />right on your Mac.',
+    lede: 'PeekGlass is free on the Mac App Store.',
+    meta: 'Requires macOS 27 or later · Available in 11 languages',
+  },
+
+  footer: {
+    label: 'Legal and contact',
+    versions: 'Version History',
+    privacy: 'Privacy Policy',
+    imprint: 'Legal Notice',
+    terms: 'Terms of Use',
+    feedback: 'Send Feedback',
+    source: 'Open Source',
+    disclaimer:
+      'Apple, the Apple logo, iPad, iPhone, Mac, MacBook, macOS and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.',
+  },
+
+  versions: {
+    title: 'Version history',
+    lede: 'What’s new in each version of PeekGlass on the Mac App Store.',
+    description: 'Every PeekGlass release on the Mac App Store and what it brought — iPhone and iPad mirroring for the Mac.',
+    version: 'Version',
+  },
+
+  legal: {
+    effective: 'Effective',
+    lastUpdated: 'Effective date',
+    contents: 'Contents',
+    otherLanguages: 'Also available in',
+    backHome: 'Back to PeekGlass',
+    privacyTitle: 'Privacy Policy',
+    privacyDescription: 'How PeekGlass handles your data: no personal data is collected, and the mirrored screen stays on your Mac.',
+    termsTitle: 'Terms of Use',
+    termsDescription: 'The terms of use for the PeekGlass app: Apple’s Standard EULA plus a few short additions — liability.',
+    imprintTitle: 'Legal Notice (Impressum)',
+    imprintDescription: 'Legal notice (Impressum) for PeekGlass: provider information pursuant to § 5 DDG.',
+    redirecting: 'Redirecting…',
+  },
+};

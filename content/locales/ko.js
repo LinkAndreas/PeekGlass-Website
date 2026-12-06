@@ -1,0 +1,179 @@
+// Korean copy. Keys mirror en.js exactly (checked at build time).
+// Neutral polite style (해요체, terse UI labels) as in Apple's Korean localization and the app; app UI names match the Korean app strings.
+
+export default {
+  meta: {
+    title: 'PeekGlass — iPhone 또는 iPad를 Mac에서 미러링하세요',
+    alternateName: 'PeekGlass: iPhone 미러링',
+    description:
+      'USB로 연결한 iPhone 또는 iPad를 실물 같은 기기 프레임에 담아 Mac에서 미러링하세요. 배경, 여백, 그림자를 더해 프레젠테이션에 바로 쓸 수 있는 스크린샷과 녹화본을 만들 수 있어요. 무료이고 계정이 필요 없으며, 어떤 데이터도 Mac 밖으로 나가지 않아요.',
+    ogTitle: 'PeekGlass — 내 iPhone을 Mac에서',
+    ogDescription: 'iPhone 또는 iPad를 USB로 연결해 실물 같은 프레임에 담아 미러링하고, 공유하고 싶은 스크린샷과 녹화본을 만드세요.',
+    ogImageAlt: 'PeekGlass 앱 아이콘(앞뒤로 겹친 두 대의 휴대폰)과 ‘PeekGlass, Your iPhone, on your Mac.’이라는 문구.',
+  },
+
+  common: {
+    skip: '본문으로 건너뛰기',
+    backToTop: 'PeekGlass, 맨 위로',
+    sections: '섹션',
+    download: '다운로드',
+    appStoreBadge: 'App Store에서 다운로드하기',
+    language: '언어',
+    chooseLanguage: '언어 선택',
+    home: '홈',
+    themeToDark: '다크 모드로 전환',
+    themeToLight: '라이트 모드로 전환',
+  },
+
+  nav: {
+    frames: '프레임',
+    captures: '캡처',
+    how: '사용 방법',
+    privacy: '개인정보 보호',
+  },
+
+  hero: {
+    eyebrow: 'Mac용 PeekGlass',
+    title: '내 iPhone,<br /><span class="hero__title-glow">이제 Mac에서.</span>',
+    lede: 'iPhone 또는 iPad를 연결하면 화면과 사운드가 Mac에 나타나요. 실제 기기와 똑같아 보이는 프레임에 담겨서요. 프레젠테이션하고, 녹화하고, 공유하고 싶은 스크린샷을 찍어 보세요.',
+    secondary: '작동 방식 보기',
+    meta: '무료 · 계정 불필요 · iPhone에 설치할 것 없음',
+    macAlt: 'PeekGlass가 실행 중인 MacBook: 티타늄 프레임에 담긴 iPhone 17 Pro가 별도의 윈도우에 표시되고, 그 옆에 모양 설정이 열려 있어요.',
+  },
+
+  glance: {
+    label: 'PeekGlass 한눈에 보기',
+    finishes: '가지 프레임 마감과 사용자 지정 색상',
+    backgrounds: '가지 캡처용 색상 및 그라디언트',
+    apps: 'iPhone에 설치할 앱',
+    connections: '네트워크 연결',
+  },
+
+  frames: {
+    eyebrow: '프레임',
+    title: '윈도우가 곧 기기예요.',
+    lede: '제목 막대도, 도구 막대도 없이 책상 위에 놓인 모습 그대로의 iPhone 또는 iPad만 보여요. 컨트롤은 포인터를 올리면 나타나고, 치우면 사라져요.',
+    ticks: [
+      '<strong>모든 모델에 맞는 모양:</strong> Dynamic Island, 노치, 홈 버튼까지 실제 모서리 곡률과 비율 그대로 — iPhone SE부터 iPad Pro까지.',
+      '실제 기기 같은 <strong>8가지 마감</strong>, 사용자 지정 색상, 또는 프레임 없음.',
+      '<strong>4가지 크기:</strong> 50%, 75%, 픽셀 단위, 실제 크기 — 실제 크기에서는 디스플레이에 기기와 똑같은 크기로 표시돼요.',
+    ],
+    alt: 'PeekGlass 설정의 모양 탭: 프레임에 담긴 iPhone 미리보기, 프레임 마감, 전체 화면 배경.',
+  },
+
+  captures: {
+    eyebrow: '캡처',
+    title: '공유하고 싶은 스크린샷.',
+    lede: '⌘S를 누르면 스크린샷, ⌘R을 누르면 녹화가 시작돼요. 캡처는 윈도우와 똑같은 모습 그대로이거나 원하는 배경 위에 놓여, 슬라이드, 스토어 페이지, 게시물에 바로 쓸 수 있어요.',
+    ticks: [
+      '<strong>배경:</strong> 16가지 색상, 16가지 그라디언트, 사용자 지정 색상 또는 내 사진.',
+      '<strong>여백, 그림자, 화면비</strong> — 정사각형, 4:5, 16:9, 9:16 — 실시간 미리보기와 함께.',
+      '<strong>HEVC로 녹화하고,</strong> 프레임을 유지하면 배경을 투명하게 만들 수 있어요.',
+    ],
+    alt: 'PeekGlass 설정의 캡처 탭: 노을 그라디언트 위에 놓인 프레임 iPhone 미리보기, 배경 색상과 그라디언트, 여백, 그림자, 화면비 옵션.',
+  },
+
+  how: {
+    eyebrow: '사용 방법',
+    title: '연결하면 끝.',
+    lede: 'iPhone에 앱도, Wi-Fi도, 계정도 필요 없어요. 이미 가지고 있는 케이블 하나면 충분해요.',
+    steps: [
+      {
+        title: '케이블 연결하기',
+        body: '데이터 전송을 지원하는 USB 케이블로 iPhone 또는 iPad를 Mac에 연결하세요.',
+      },
+      {
+        title: '잠금 해제하기',
+        body: '기기의 잠금을 해제하세요. 처음에는 Mac에서 요청하면 PeekGlass가 기기를 사용하도록 허용하세요.',
+      },
+      {
+        title: '바로 나타나요',
+        body: '기기의 화면과 사운드가 기기와 똑같은 모양의 윈도우에 담겨 Mac에 나타나요.',
+      },
+    ],
+  },
+
+  details: {
+    eyebrow: '세심한 디테일',
+    title: '처음부터 끝까지, Mac다운 앱.',
+    cards: [
+      {
+        title: '여러 기기를 동시에',
+        body: '연결된 iPhone과 iPad마다 각자의 윈도우가 열려요. 실수로 닫았다면 윈도우 메뉴에서 다시 열 수 있어요.',
+      },
+      {
+        title: '사운드까지',
+        body: '⇧⌘M으로 기기의 사운드를 Mac에서 재생하세요. 데모와 녹화에 유용해요.',
+      },
+      {
+        title: '전체 화면',
+        body: '기기를 이중 클릭하면 원하는 배경 위에 전체 화면으로 보여 줄 수 있어요.',
+      },
+      {
+        title: '항상 위에 표시',
+        body: '⌥⌘T로 작업하는 동안 기기를 다른 윈도우 위에 띄워 두세요.',
+      },
+      {
+        title: 'iPhone Duo 지원',
+        body: '접으면 바깥쪽 디스플레이가, 펼치면 안쪽 디스플레이가 보이고, 윈도우도 같은 비율 그대로 커져요.',
+      },
+      {
+        title: '모든 것을 키보드로',
+        body: '스크린샷, 녹화, 크기 등을 위한 단축키를 제공해요. 모두 기기를 오른쪽 클릭해서 바로 사용할 수도 있어요.',
+      },
+    ],
+  },
+
+  privacy: {
+    eyebrow: '개인정보 보호',
+    title: 'iPhone 속 내용은 Mac에만 머물러요.',
+    lede: 'PeekGlass는 아무것도 수집하거나 전송하지 않아요. 인터넷에 연결하지도 않아요.',
+    pillars: [
+      { title: 'Mac에서만', body: '화면은 케이블을 통해 PeekGlass로 바로 전달돼요. 스크린샷과 녹화본은 사용자가 지정한 곳에만 저장돼요.' },
+      { title: 'App Sandbox 안에서', body: 'PeekGlass는 기기, 사진 및 동영상 폴더, 그리고 사용자가 직접 선택한 폴더에만 접근할 수 있어요.' },
+      { title: '계정도, 추적도 없음', body: '가입, 분석, 광고가 없어요. 연결하고 바로 시작하세요.' },
+    ],
+    link: '개인정보 처리방침 읽기',
+  },
+
+  cta: {
+    iconAlt: 'PeekGlass 앱 아이콘',
+    title: '내 iPhone을,<br />Mac에서 바로.',
+    lede: 'PeekGlass는 Mac App Store에서 무료로 제공돼요.',
+    meta: 'macOS 27 이상 필요 · 11개 언어 지원',
+  },
+
+  footer: {
+    label: '법적 고지 및 연락처',
+    versions: '버전 기록',
+    privacy: '개인정보 처리방침',
+    imprint: '법적 고지',
+    terms: '이용 약관',
+    feedback: '피드백 보내기',
+    source: '오픈 소스',
+    disclaimer:
+      'Apple, Apple 로고, iPad, iPhone, Mac, MacBook, macOS 및 App Store는 미국과 기타 국가에서 등록된 Apple Inc.의 상표예요.',
+  },
+
+  versions: {
+    title: '버전 기록',
+    lede: 'Mac App Store에 출시된 PeekGlass의 각 버전별 새로운 기능.',
+    description: 'Mac App Store에 출시된 모든 PeekGlass 버전과 그 변경 사항 — Mac을 위한 iPhone 및 iPad 미러링.',
+    version: '버전',
+  },
+
+  legal: {
+    effective: '시행일',
+    lastUpdated: '시행일',
+    contents: '목차',
+    otherLanguages: '다른 언어',
+    backHome: 'PeekGlass로 돌아가기',
+    privacyTitle: '개인정보 처리방침',
+    privacyDescription: 'PeekGlass의 데이터 처리 방식: 개인정보를 수집하지 않으며, 미러링된 화면은 Mac에만 머물러요.',
+    termsTitle: '이용 약관',
+    termsDescription: 'PeekGlass 앱의 이용 약관: Apple 표준 EULA와 책임에 관한 몇 가지 짧은 추가 조항.',
+    imprintTitle: '법적 고지(Impressum)',
+    imprintDescription: 'PeekGlass의 법적 고지(Impressum): 독일 디지털 서비스법(DDG) 제5조에 따른 제공자 정보.',
+    redirecting: '이동 중…',
+  },
+};
