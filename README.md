@@ -36,14 +36,15 @@ switcher is remembered and turns this off.
 | `content/locales/<lang>.js` | All page copy per language — keys must match `en.js` (checked at build) |
 | `content/legal/<doc>.<lang>.html` | Privacy Policy, Terms of Use and Legal Notice text |
 | `content/site.js` | URLs, App Store ID, developer details, legal effective date, languages (URL code, BCP 47 tag, OG locale) |
+| `content/app-strings.json` | The app's own labels used by the interactive demos (finishes, background, aspect ratio, …) in every language, copied from its String Catalog: `node scripts/sync-app-strings.mjs <path>/PeekGlass/Localizable.xcstrings` |
 | `content/releases.js` | Mac App Store releases with their notes in every language |
 | `content/screenshots/<lang>/` | Window captures from the app, `<window>-<light\|dark>.webp` |
 | `content/brand/` | App icon: `icon.png` (its layers from the app's `PeekGlass.icon`, flat) and `icon-rounded.png` (as macOS renders it) |
-| `scripts/templates/` | Page templates (layout, home, legal, versions) |
+| `scripts/templates/` | Page templates (layout, home, legal, versions) and the home page's interactive demos (`demos.js`) |
 | `scripts/render.mjs` | Renders all pages into `site/` and writes `public/sitemap.xml` |
 | `scripts/build-images.mjs` | Icons, the Mac and Settings mockups and the social preview image |
 | `scripts/capture/` | Captures the window screenshots from the app's demo mode |
-| `site/src/` | Client code: styles, nav/reveal/theme (`main.js`) |
+| `site/src/` | Client code: styles, nav/reveal/theme (`main.js`), and the live mirroring demo, frame studio and capture playground (`demos.js`, `styles/demos.css`) |
 | `public/` | Static files: images, icons, OG image |
 
 `site/**/*.html`, `public/sitemap.xml` and `public/robots.txt` are generated — edit `content/` or the templates

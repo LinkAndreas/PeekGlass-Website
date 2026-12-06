@@ -19,6 +19,8 @@ export default {
     sections: 'Sections',
     download: 'Télécharger',
     appStoreBadge: 'Télécharger dans l’App Store',
+    directDownload: 'Téléchargement direct',
+    directDownloadLabel: 'Télécharger PeekGlass en image disque (DMG), sans l’App Store',
     language: 'Langue',
     chooseLanguage: 'Choisir la langue',
     home: 'Accueil',
@@ -31,6 +33,7 @@ export default {
     captures: 'Captures',
     how: 'Fonctionnement',
     privacy: 'Confidentialité',
+    faq: 'FAQ',
   },
 
   hero: {
@@ -59,7 +62,6 @@ export default {
       '<strong>Huit finitions</strong> comme celles des vrais appareils, une couleur à toi, ou pas de cadre du tout.',
       '<strong>Quatre tailles :</strong> 50 %, 75 %, pixel pour pixel ou taille réelle — aussi grand à l’écran que l’appareil lui-même.',
     ],
-    alt: 'Réglages de PeekGlass, onglet Apparence : un aperçu d’un iPhone dans son cadre, les finitions de cadre et l’arrière-plan en plein écran.',
   },
 
   captures: {
@@ -71,7 +73,6 @@ export default {
       '<strong>Marge, ombre et format</strong> — carré, 4:5, 16:9 ou 9:16 — avec aperçu en direct.',
       '<strong>Enregistrements en HEVC,</strong> avec un arrière-plan transparent quand tu gardes le cadre.',
     ],
-    alt: 'Réglages de PeekGlass, onglet Captures : un aperçu d’un iPhone encadré sur un dégradé de coucher de soleil, les couleurs et dégradés d’arrière-plan, et les options de marge, d’ombre et de format.',
   },
 
   how: {
@@ -137,11 +138,39 @@ export default {
     link: 'Lire la politique de confidentialité',
   },
 
+  demo: {
+    label: 'Démo interactive : un iPhone branché à un Mac par un câble, son écran affiché dans une fenêtre PeekGlass',
+    hint: 'À toi : touche une app sur l’iPhone.',
+    homeScreen: 'Revenir à l’écran d’accueil',
+    apps: ['Galerie', 'Musique', 'Graphiques', 'Jeu'],
+  },
+
+  studio: {
+    tryIt: 'Essaie',
+    device: 'Appareil',
+    pictures: 'Images',
+  },
+
+  faq: {
+    eyebrow: 'Questions',
+    title: 'Bon à savoir.',
+    items: [
+      { q: 'Puis-je contrôler mon iPhone depuis le Mac ?', a: 'Non : PeekGlass affiche ton appareil, il ne le contrôle pas. Tu continues de toucher et de balayer sur l’iPhone ou l’iPad lui-même, et ton Mac montre chaque geste. C’est justement ce qui le rend idéal pour les démos et les cours.' },
+      { q: 'Est-ce que ça marche en Wi-Fi ?', a: 'Non, PeekGlass a besoin d’un câble USB. L’image reste ainsi nette et fluide, et rien ne passe par un réseau. Si rien ne s’affiche, essaie un autre câble : certains ne font que charger.' },
+      { q: 'Avec quels appareils fonctionne-t-il ?', a: 'Avec l’iPhone et l’iPad, chacun dans son propre cadre : de l’iPhone SE à l’iPhone 18 Pro, les iPad et l’iPhone Duo. Ton Mac doit avoir macOS 27 ou une version ultérieure.' },
+      { q: 'Pourquoi PeekGlass demande-t-il l’accès à la caméra et au micro ?', a: 'macOS transmet l’image et le son d’un appareil branché comme ceux d’une caméra et d’un micro : c’est donc cette autorisation dont PeekGlass a besoin. Il n’allume jamais la caméra ni le micro de ton Mac.' },
+      { q: 'Où vont mes captures d’écran et mes enregistrements ?', a: 'Les captures d’écran sont enregistrées dans ton dossier Images et copiées dans le presse-papiers ; les enregistrements vont dans Vidéos. Dans Réglages › Enregistrement, tu peux choisir n’importe quel autre dossier.' },
+      { q: 'PeekGlass est-il vraiment gratuit ?', a: 'Oui. Pas de prix, pas d’achats intégrés, pas de pub et pas de compte. PeekGlass est aussi open source : son code est <a href="{source}">sur GitHub</a>.' },
+      { q: 'Puis-je l’obtenir sans l’App Store ?', a: 'Oui : le téléchargement direct est la même app, notariée par Apple. Seule la version de l’App Store se met à jour toute seule ; avec le téléchargement direct, tu installes toi-même les nouvelles versions.' },
+    ],
+  },
+
   cta: {
     iconAlt: 'Icône de l’app PeekGlass',
     title: 'Ton iPhone,<br />directement sur ton Mac.',
     lede: 'PeekGlass est gratuit sur le Mac App Store.',
     meta: 'Nécessite macOS 27 ou version ultérieure · Disponible en 11 langues',
+    directNote: 'Vous préférez vous passer de l’App Store ? Le téléchargement direct est notarié par Apple, mais ne se met pas à jour tout seul.',
   },
 
   footer: {

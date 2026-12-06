@@ -2,12 +2,12 @@
 import { existsSync } from 'node:fs';
 import { site } from '../../content/site.js';
 import devices from '../../content/devices.json' with { type: 'json' };
+import { captureStudio, frameStudio, mirrorDemo } from './demos.js';
 import { renderDocument, storeBadge } from './layout.js';
-import { asset, escapeHtml, languages, preferredLanguagesScript, rel, routes } from './util.js';
+import { asset, escapeHtml, fill, languages, preferredLanguagesScript, rel, routes } from './util.js';
 
 const deviceSizes = {
   mac: '(min-width: 1180px) 1100px, 94vw',
-  settings: '(min-width: 960px) 520px, 92vw',
 };
 
 /** Languages without their own mockups (public/images/devices/<lang>/) show the English ones. */
@@ -33,9 +33,6 @@ function device(lang, kind, name, { alt, className = '', eager = false }) {
 }
 
 const icons = {
-  cable: '<path d="M9 3v4M15 3v4" /><rect x="6.5" y="7" width="11" height="6" rx="1.5" /><path d="M12 13v3.5a3.5 3.5 0 0 1-3.5 3.5H6" />',
-  unlock: '<rect x="5" y="10" width="14" height="10" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 7.5-2" />',
-  mirror: '<rect x="2.5" y="4" width="13" height="10" rx="1.5" /><path d="M6 17.5h6" /><rect x="15" y="8" width="6.5" height="12" rx="1.6" />',
   windows: '<rect x="3" y="6" width="9" height="14" rx="2" /><rect x="12" y="4" width="9" height="14" rx="2" />',
   sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />',
   fullscreen: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />',
@@ -114,15 +111,27 @@ export function renderHome(lang, t) {
       <!-- At a glance -->
       <section class="glance" aria-label="${t.glance.label}">
         <ul class="glance__list container" role="list">
-          <li><strong>8</strong><span>${t.glance.finishes}</span></li>
-          <li><strong>32</strong><span>${t.glance.backgrounds}</span></li>
+          <li><strong data-count="8">8</strong><span>${t.glance.finishes}</span></li>
+          <li><strong data-count="32">32</strong><span>${t.glance.backgrounds}</span></li>
           <li><strong>0</strong><span>${t.glance.apps}</span></li>
           <li><strong>0</strong><span>${t.glance.connections}</span></li>
         </ul>
       </section>
 
+      <!-- How it works: the live demo -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="container">
+          <header class="section__header section__header--center">
+            <p class="eyebrow reveal" style="--accent: var(--blue)">${t.how.eyebrow}</p>
+            <h2 class="section__title reveal" id="how-title">${t.how.title}</h2>
+            <p class="section__lede reveal">${t.how.lede}</p>
+          </header>
+          ${mirrorDemo(lang, t)}
+        </div>
+      </section>
+
       <!-- Frames -->
-      <section class="section" id="frames" aria-labelledby="frames-title">
+      <section class="section section--alt" id="frames" aria-labelledby="frames-title">
         <div class="container split">
           <div class="split__copy">
             <p class="eyebrow reveal" style="--accent: var(--violet)">${t.frames.eyebrow}</p>
@@ -133,13 +142,13 @@ export function renderHome(lang, t) {
             </ul>
           </div>
           <div class="split__visual reveal">
-            ${device(lang, 'settings', 'settings-appearance', { alt: t.frames.alt })}
+            ${frameStudio(lang, t)}
           </div>
         </div>
       </section>
 
       <!-- Captures -->
-      <section class="section section--alt" id="captures" aria-labelledby="captures-title">
+      <section class="section" id="captures" aria-labelledby="captures-title">
         <div class="container split split--reverse">
           <div class="split__copy">
             <p class="eyebrow reveal" style="--accent: var(--orange)">${t.captures.eyebrow}</p>
@@ -150,31 +159,8 @@ export function renderHome(lang, t) {
             </ul>
           </div>
           <div class="split__visual reveal">
-            ${device(lang, 'settings', 'settings-captures', { alt: t.captures.alt })}
+            ${captureStudio(lang, t)}
           </div>
-        </div>
-      </section>
-
-      <!-- How it works -->
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="container">
-          <header class="section__header section__header--center">
-            <p class="eyebrow reveal" style="--accent: var(--blue)">${t.how.eyebrow}</p>
-            <h2 class="section__title reveal" id="how-title">${t.how.title}</h2>
-            <p class="section__lede reveal">${t.how.lede}</p>
-          </header>
-          <ol class="steps" role="list">
-            ${t.how.steps
-              .map(
-                (step, i) => `<li class="step reveal">
-              <span class="step__num" aria-hidden="true">${i + 1}</span>
-              ${icon(['cable', 'unlock', 'mirror'][i], 'step__icon')}
-              <h3>${step.title}</h3>
-              <p>${step.body}</p>
-            </li>`,
-              )
-              .join('\n            ')}
-          </ol>
         </div>
       </section>
 
@@ -223,6 +209,26 @@ export function renderHome(lang, t) {
         </div>
       </section>
 
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq">
+          <header class="section__header section__header--center">
+            <p class="eyebrow reveal" style="--accent: var(--violet)">${t.faq.eyebrow}</p>
+            <h2 class="section__title reveal" id="faq-title">${t.faq.title}</h2>
+          </header>
+          <div class="faq__list">
+            ${t.faq.items
+              .map(
+                (item) => `<details class="faq__item reveal">
+              <summary><span>${item.q}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+              <div class="faq__answer"><p>${fill(item.a, { source: site.sourceUrl })}</p></div>
+            </details>`,
+              )
+              .join('\n            ')}
+          </div>
+        </div>
+      </section>
+
       <!-- Download CTA -->
       <section class="cta" id="download" aria-labelledby="cta-title">
         <div class="container">
@@ -232,6 +238,7 @@ export function renderHome(lang, t) {
             <p class="cta__lede reveal">${t.cta.lede}</p>
             ${storeBadge(t, lang, { height: 56 })}
             <p class="cta__meta reveal">${t.cta.meta}</p>
+            <p class="cta__note reveal">${t.cta.directNote}</p>
           </div>
         </div>
       </section>`;

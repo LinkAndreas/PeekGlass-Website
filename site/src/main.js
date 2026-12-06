@@ -81,3 +81,5 @@ document.querySelectorAll('[data-theme-toggle]').forEach((button) =>
 );
 systemDark.addEventListener('change', applyTheme);
 applyTheme();
+
+import './demos.js';

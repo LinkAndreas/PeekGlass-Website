@@ -18,6 +18,8 @@ export default {
     sections: '版块',
     download: '下载',
     appStoreBadge: '在 App Store 下载',
+    directDownload: '直接下载',
+    directDownloadLabel: '不通过 App Store，以磁盘映像（DMG）下载 PeekGlass',
     language: '语言',
     chooseLanguage: '选择语言',
     home: '首页',
@@ -30,6 +32,7 @@ export default {
     captures: '捕捉',
     how: '使用方法',
     privacy: '隐私',
+    faq: '常见问题',
   },
 
   hero: {
@@ -58,7 +61,6 @@ export default {
       '<strong>八种外观颜色</strong>，与真机如出一辙；也可以自定颜色，或者干脆不要边框。',
       '<strong>四种大小：</strong>50%、75%、逐像素和实际尺寸——实际尺寸下，它在显示器上和设备本身一样大。',
     ],
-    alt: 'PeekGlass 设置的“外观”标签页：边框中 iPhone 的预览、边框外观颜色，以及全屏幕背景。',
   },
 
   captures: {
@@ -70,7 +72,6 @@ export default {
       '<strong>边距、投影和宽高比</strong>——正方形、4:5、16:9 或 9:16——均可实时预览。',
       '<strong>以 HEVC 格式录制</strong>，保留边框时背景透明。',
     ],
-    alt: 'PeekGlass 设置的“捕捉”标签页：日落渐变背景上带边框的 iPhone 预览、背景颜色和渐变，以及边距、投影和宽高比选项。',
   },
 
   how: {
@@ -136,11 +137,39 @@ export default {
     link: '阅读隐私政策',
   },
 
+  demo: {
+    label: '互动演示：用线缆连接到 Mac 的 iPhone，其屏幕显示在 PeekGlass 窗口中',
+    hint: '轮到你了：在 iPhone 上轻点一个 App。',
+    homeScreen: '返回主屏幕',
+    apps: ['图库', '音乐', '图表', '游戏'],
+  },
+
+  studio: {
+    tryIt: '试一试',
+    device: '设备',
+    pictures: '图片',
+  },
+
+  faq: {
+    eyebrow: '常见问题',
+    title: '值得了解。',
+    items: [
+      { q: '我能在 Mac 上控制 iPhone 吗？', a: '不能。PeekGlass 只显示你的设备，不控制它。你仍在 iPhone 或 iPad 上轻点和轻扫，Mac 会显示每一个动作。正因如此，它非常适合演示和教学。' },
+      { q: '能通过无线局域网使用吗？', a: '不能，PeekGlass 需要 USB 线缆。这样画面清晰流畅，也没有任何内容经过网络传输。如果没有画面，请换一根线缆试试，有些线缆只能充电。' },
+      { q: '支持哪些设备？', a: '支持 iPhone 和 iPad，每台设备都有对应的边框：从 iPhone SE 到 iPhone 18 Pro，还有各款 iPad 和 iPhone Duo。Mac 需要 macOS 27 或更高版本。' },
+      { q: '为什么 PeekGlass 要请求摄像头和麦克风权限？', a: 'macOS 会像传递摄像头和麦克风的信号一样，传递已连接设备的画面和声音，所以 PeekGlass 需要这项权限。它从不打开你 Mac 自己的摄像头或麦克风。' },
+      { q: '截屏和录制内容存储在哪里？', a: '截屏会存储到“图片”文件夹并拷贝到剪贴板；录制内容会存储到“影片”。你可以在“设置” › “存储”中选择其他任何文件夹。' },
+      { q: 'PeekGlass 真的免费吗？', a: '是的。不收费、没有 App 内购买、没有广告，也不需要账户。PeekGlass 还是开源的：代码在 <a href="{source}">GitHub</a> 上。' },
+      { q: '不通过 App Store 也能获取吗？', a: '可以：直接下载版是同一个 App，已经过 Apple 公证。只有 App Store 版会自动更新；使用直接下载版时，需要你自行安装新版本。' },
+    ],
+  },
+
   cta: {
     iconAlt: 'PeekGlass App 图标',
     title: '把你的 iPhone，<br />搬到 Mac 上。',
     lede: 'PeekGlass 可在 Mac App Store 免费下载。',
     meta: '需要 macOS 27 或更高版本 · 支持 11 种语言',
+    directNote: '不想使用 App Store？直接下载版已经过 Apple 公证，但不会自动更新。',
   },
 
   footer: {

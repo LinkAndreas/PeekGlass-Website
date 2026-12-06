@@ -21,11 +21,15 @@ const badgeRatio = Object.fromEntries(
   }),
 );
 
-/** The "Download on the App Store" badge. `height` in CSS pixels (min. 40). */
+const downloadIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7 10l5 5 5-5M5 19.5h14"/></svg>';
+
+/** The "Download on the App Store" badge, followed by the direct (DMG) download. `height` in CSS pixels (min. 40). */
 export function storeBadge(t, lang, { height = 48 } = {}) {
   const width = Math.round(height * badgeRatio[lang]);
   return `<div class="badges" style="--badge-h: ${height}px">
               <a class="badge" href="${site.appStoreUrl}"><img src="${asset(`/images/badges/${badgeFile(lang)}`)}" width="${width}" height="${height}" alt="${t.common.appStoreBadge}" /></a>
+              <a class="direct-download" href="${site.directDownloadUrl}" aria-label="${t.common.directDownloadLabel}">${downloadIcon}<span>${t.common.directDownload}</span></a>
             </div>`;
 }
 
@@ -113,14 +117,15 @@ export function renderDocument({ lang, t, page, title, description, content, hea
           <span>PeekGlass</span>
         </a>
         <nav class="nav__links" aria-label="${t.common.sections}">
+          <a href="${section('how')}">${t.nav.how}</a>
           <a href="${section('frames')}">${t.nav.frames}</a>
           <a href="${section('captures')}">${t.nav.captures}</a>
-          <a href="${section('how')}">${t.nav.how}</a>
           <a href="${section('privacy')}">${t.nav.privacy}</a>
+          <a href="${section('faq')}">${t.nav.faq}</a>
         </nav>
         ${themeToggle(t)}
         ${languageSwitcher({ lang, page, dir, t, variant: 'nav' })}
-        <a class="nav__cta" href="${site.appStoreUrl}">${t.common.download}</a>
+        <a class="nav__cta" href="${section('download')}">${t.common.download}</a>
       </div>
     </header>
 

@@ -1,3 +1,5 @@
+@import './demos.css';
+
 /* ==========================================================================
    PeekGlass — marketing site
    Tokens → base → layout → components → sections → motion
@@ -249,6 +251,7 @@ button {
 }
 .nav__links a {
   font-size: 0.8125rem;
+  white-space: nowrap;
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s;
@@ -269,7 +272,8 @@ button {
 .nav__cta:hover {
   transform: scale(1.04);
 }
-@media (min-width: 860px) {
+/* Five sections fit on one line in every language from here on. */
+@media (min-width: 1080px) {
   .nav__links {
     display: flex;
   }
@@ -510,6 +514,36 @@ button {
   height: var(--badge-h);
   width: auto;
 }
+/* The direct (DMG) download: as tall as the badge beside it, but quieter, so the App Store stays
+   the first choice. Only shown on dark backgrounds (hero and download section). */
+.direct-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  height: var(--badge-h);
+  padding-inline: calc(var(--badge-h) * 0.38);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: calc(var(--badge-h) / 5);
+  color: #fff;
+  font-size: calc(var(--badge-h) * 0.33);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.direct-download:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.75);
+}
+.direct-download svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ---------- Devices ---------- */
 .device {
@@ -522,9 +556,6 @@ button {
   display: block;
   width: 100%;
   height: auto;
-}
-.device--settings {
-  width: min(520px, 100%);
 }
 
 
@@ -639,74 +670,6 @@ button {
 }
 
 /* ==========================================================================
-   How it works
-   ========================================================================== */
-.steps {
-  display: grid;
-  gap: 4rem 2rem;
-}
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.step {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.step h3 {
-  margin-top: 2.25rem;
-  font-size: var(--fs-h3);
-  letter-spacing: -0.02em;
-}
-.step p {
-  margin-top: 0.5rem;
-  color: var(--ink-2);
-  max-width: 22em;
-}
-.step__icon {
-  width: 64px;
-  height: 64px;
-  padding: 16px;
-  box-sizing: content-box;
-  border-radius: 22px;
-  background: color-mix(in oklch, var(--blue) 12%, transparent);
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.step__num {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-bottom: 1.5rem;
-  border-radius: 50%;
-  background: var(--blue-fill);
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-/* On wide screens a line joins the numbers, so the steps read in sequence. */
-@media (min-width: 900px) {
-  .step {
-    position: relative;
-  }
-  .step + .step::before {
-    content: '';
-    position: absolute;
-    top: 1rem;
-    right: calc(50% + 1.75rem);
-    width: calc(100% - 3.5rem + 2rem);
-    border-top: 1px solid color-mix(in oklch, var(--blue) 35%, transparent);
-  }
-}
-
-
-/* ==========================================================================
    Privacy pillars, on a dark band
    ========================================================================== */
 .section--dark {
@@ -806,6 +769,13 @@ button {
   margin-top: 1rem;
   font-size: 0.875rem;
   color: rgb(255 255 255 / 0.75);
+}
+.cta__note {
+  margin-top: 0.5rem;
+  max-width: 36em;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.6);
+  text-wrap: balance;
 }
 
 /* ---------- Footer ---------- */
