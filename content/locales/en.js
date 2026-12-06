@@ -18,6 +18,8 @@ export default {
     sections: 'Sections',
     download: 'Download',
     appStoreBadge: 'Download on the App Store',
+    directDownload: 'Direct download',
+    directDownloadLabel: 'Download PeekGlass as a disk image (DMG), without the App Store',
     language: 'Language',
     chooseLanguage: 'Choose language',
     home: 'Home',
@@ -141,6 +143,7 @@ export default {
     title: 'Your iPhone,<br />right on your Mac.',
     lede: 'PeekGlass is free on the Mac App Store.',
     meta: 'Requires macOS 27 or later · Available in 11 languages',
+    directNote: 'Prefer not to use the App Store? The direct download is notarized by Apple, but doesn’t update itself.',
   },
 
   footer: {

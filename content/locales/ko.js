@@ -18,6 +18,8 @@ export default {
     sections: '섹션',
     download: '다운로드',
     appStoreBadge: 'App Store에서 다운로드하기',
+    directDownload: '직접 다운로드',
+    directDownloadLabel: 'App Store 없이 PeekGlass를 디스크 이미지(DMG)로 다운로드',
     language: '언어',
     chooseLanguage: '언어 선택',
     home: '홈',
@@ -141,6 +143,7 @@ export default {
     title: '내 iPhone을,<br />Mac에서 바로.',
     lede: 'PeekGlass는 Mac App Store에서 무료로 제공돼요.',
     meta: 'macOS 27 이상 필요 · 11개 언어 지원',
+    directNote: 'App Store를 사용하지 않으려면 직접 다운로드하세요. Apple의 공증을 받았지만 자동으로 업데이트되지는 않습니다.',
   },
 
   footer: {

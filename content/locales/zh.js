@@ -18,6 +18,8 @@ export default {
     sections: '版块',
     download: '下载',
     appStoreBadge: '在 App Store 下载',
+    directDownload: '直接下载',
+    directDownloadLabel: '不通过 App Store，以磁盘映像（DMG）下载 PeekGlass',
     language: '语言',
     chooseLanguage: '选择语言',
     home: '首页',
@@ -141,6 +143,7 @@ export default {
     title: '把你的 iPhone，<br />搬到 Mac 上。',
     lede: 'PeekGlass 可在 Mac App Store 免费下载。',
     meta: '需要 macOS 27 或更高版本 · 支持 11 种语言',
+    directNote: '不想使用 App Store？直接下载版已经过 Apple 公证，但不会自动更新。',
   },
 
   footer: {

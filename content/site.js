@@ -9,6 +9,8 @@ export const site = {
   url: siteUrl,
   appStoreId,
   appStoreUrl: `https://apps.apple.com/app/id${appStoreId}`,
+  /** Notarized DMG outside the App Store, attached to the latest GitHub release by the app's CI. */
+  directDownloadUrl: 'https://github.com/LinkAndreas/PeekGlass/releases/latest/download/PeekGlass.dmg',
   feedbackEmail: 'feedback@linkandreas.de',
   sourceUrl: 'https://github.com/LinkAndreas/PeekGlass',
   privacyEmail: 'privacy@linkandreas.de',

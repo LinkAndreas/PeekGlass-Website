@@ -510,6 +510,36 @@ button {
   height: var(--badge-h);
   width: auto;
 }
+/* The direct (DMG) download: as tall as the badge beside it, but quieter, so the App Store stays
+   the first choice. Only shown on dark backgrounds (hero and download section). */
+.direct-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  height: var(--badge-h);
+  padding-inline: calc(var(--badge-h) * 0.38);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: calc(var(--badge-h) / 5);
+  color: #fff;
+  font-size: calc(var(--badge-h) * 0.33);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.direct-download:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.75);
+}
+.direct-download svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ---------- Devices ---------- */
 .device {
@@ -806,6 +836,13 @@ button {
   margin-top: 1rem;
   font-size: 0.875rem;
   color: rgb(255 255 255 / 0.75);
+}
+.cta__note {
+  margin-top: 0.5rem;
+  max-width: 36em;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.6);
+  text-wrap: balance;
 }
 
 /* ---------- Footer ---------- */
