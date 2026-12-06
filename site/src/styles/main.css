@@ -1,3 +1,5 @@
+@import './demos.css';
+
 /* ==========================================================================
    PeekGlass — marketing site
    Tokens → base → layout → components → sections → motion
@@ -249,6 +251,7 @@ button {
 }
 .nav__links a {
   font-size: 0.8125rem;
+  white-space: nowrap;
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s;
@@ -269,7 +272,8 @@ button {
 .nav__cta:hover {
   transform: scale(1.04);
 }
-@media (min-width: 860px) {
+/* Five sections fit on one line in every language from here on. */
+@media (min-width: 1080px) {
   .nav__links {
     display: flex;
   }
@@ -553,9 +557,6 @@ button {
   width: 100%;
   height: auto;
 }
-.device--settings {
-  width: min(520px, 100%);
-}
 
 
 /* ---------- At a glance ---------- */
@@ -667,74 +668,6 @@ button {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* ==========================================================================
-   How it works
-   ========================================================================== */
-.steps {
-  display: grid;
-  gap: 4rem 2rem;
-}
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.step {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.step h3 {
-  margin-top: 2.25rem;
-  font-size: var(--fs-h3);
-  letter-spacing: -0.02em;
-}
-.step p {
-  margin-top: 0.5rem;
-  color: var(--ink-2);
-  max-width: 22em;
-}
-.step__icon {
-  width: 64px;
-  height: 64px;
-  padding: 16px;
-  box-sizing: content-box;
-  border-radius: 22px;
-  background: color-mix(in oklch, var(--blue) 12%, transparent);
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.step__num {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-bottom: 1.5rem;
-  border-radius: 50%;
-  background: var(--blue-fill);
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-/* On wide screens a line joins the numbers, so the steps read in sequence. */
-@media (min-width: 900px) {
-  .step {
-    position: relative;
-  }
-  .step + .step::before {
-    content: '';
-    position: absolute;
-    top: 1rem;
-    right: calc(50% + 1.75rem);
-    width: calc(100% - 3.5rem + 2rem);
-    border-top: 1px solid color-mix(in oklch, var(--blue) 35%, transparent);
-  }
-}
-
 
 /* ==========================================================================
    Privacy pillars, on a dark band

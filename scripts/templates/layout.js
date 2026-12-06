@@ -117,14 +117,15 @@ export function renderDocument({ lang, t, page, title, description, content, hea
           <span>PeekGlass</span>
         </a>
         <nav class="nav__links" aria-label="${t.common.sections}">
+          <a href="${section('how')}">${t.nav.how}</a>
           <a href="${section('frames')}">${t.nav.frames}</a>
           <a href="${section('captures')}">${t.nav.captures}</a>
-          <a href="${section('how')}">${t.nav.how}</a>
           <a href="${section('privacy')}">${t.nav.privacy}</a>
+          <a href="${section('faq')}">${t.nav.faq}</a>
         </nav>
         ${themeToggle(t)}
         ${languageSwitcher({ lang, page, dir, t, variant: 'nav' })}
-        <a class="nav__cta" href="${site.appStoreUrl}">${t.common.download}</a>
+        <a class="nav__cta" href="${section('download')}">${t.common.download}</a>
       </div>
     </header>
 
