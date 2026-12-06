@@ -32,6 +32,7 @@ export default {
     captures: 'Captures',
     how: 'How it works',
     privacy: 'Privacy',
+    faq: 'FAQ',
   },
 
   hero: {
@@ -60,7 +61,6 @@ export default {
       '<strong>Eight finishes</strong> like the real devices’, a color of your own, or no frame at all.',
       '<strong>Four sizes:</strong> 50 %, 75 %, pixel for pixel, or real-world size — as big on your display as the device itself.',
     ],
-    alt: 'PeekGlass Settings, Appearance tab: a preview of an iPhone in its frame, the frame finishes, and the full-screen background.',
   },
 
   captures: {
@@ -72,7 +72,6 @@ export default {
       '<strong>Padding, shadow and aspect ratio</strong> — square, 4:5, 16:9 or 9:16 — with a live preview.',
       '<strong>Recordings in HEVC,</strong> with a transparent background when you keep the frame.',
     ],
-    alt: 'PeekGlass Settings, Captures tab: a preview of a framed iPhone on a sunset gradient, the background colors and gradients, and the padding, shadow and aspect ratio options.',
   },
 
   how: {
@@ -136,6 +135,33 @@ export default {
       { title: 'No account, no tracking', body: 'No sign-up, no analytics, no ads. Plug in and go.' },
     ],
     link: 'Read the Privacy Policy',
+  },
+
+  demo: {
+    label: 'Interactive demo: an iPhone connected to a Mac with a cable, its screen mirrored in a PeekGlass window',
+    hint: 'Your turn: tap an app on the iPhone.',
+    homeScreen: 'Back to the Home Screen',
+    apps: ['Gallery', 'Music', 'Charts', 'Game'],
+  },
+
+  studio: {
+    tryIt: 'Try it',
+    device: 'Device',
+    pictures: 'Pictures',
+  },
+
+  faq: {
+    eyebrow: 'Questions',
+    title: 'Good to know.',
+    items: [
+      { q: 'Can I control my iPhone from the Mac?', a: 'No — PeekGlass shows your device, it doesn’t control it. You keep tapping and swiping on the iPhone or iPad itself, and your Mac shows every move. That’s exactly what makes it right for demos and lessons.' },
+      { q: 'Does it work over Wi-Fi?', a: 'No, PeekGlass needs a USB cable. That keeps the picture sharp and smooth, and nothing travels over a network. If nothing shows up, try another cable — some only charge.' },
+      { q: 'Which devices does it work with?', a: 'iPhone and iPad, each in its own frame — from iPhone SE to iPhone 18 Pro, the iPads and iPhone Duo. Your Mac needs macOS 27 or later.' },
+      { q: 'Why does PeekGlass ask for the camera and microphone?', a: 'macOS hands over a connected device’s screen and sound the way it hands over a camera and a microphone, so that’s the permission PeekGlass needs. It never turns on your Mac’s own camera or microphone.' },
+      { q: 'Where do my screenshots and recordings go?', a: 'Screenshots are saved to your Pictures folder and copied to the clipboard; recordings go to Movies. In Settings › Saving, you can choose any other folder.' },
+      { q: 'Is PeekGlass really free?', a: 'Yes. No price, no in-app purchases, no ads and no account. PeekGlass is open source, too: its code is <a href="{source}">on GitHub</a>.' },
+      { q: 'Can I get it without the App Store?', a: 'Yes: the direct download is the same app, notarized by Apple. Only the App Store version updates itself — with the direct download, you install new versions yourself.' },
+    ],
   },
 
   cta: {

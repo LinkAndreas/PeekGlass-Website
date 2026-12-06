@@ -32,6 +32,7 @@ export default {
     captures: 'Opnamen',
     how: 'Zo werkt het',
     privacy: 'Privacy',
+    faq: 'Vragen',
   },
 
   hero: {
@@ -60,7 +61,6 @@ export default {
       '<strong>Acht afwerkingen</strong> zoals die van de echte apparaten, een eigen kleur of helemaal geen kader.',
       '<strong>Vier formaten:</strong> 50%, 75%, pixel voor pixel of werkelijke grootte – op je scherm net zo groot als het apparaat zelf.',
     ],
-    alt: 'De instellingen van PeekGlass, tabblad Weergave: een voorvertoning van een iPhone in zijn kader, de kaderafwerkingen en de achtergrond voor schermvullende weergave.',
   },
 
   captures: {
@@ -72,7 +72,6 @@ export default {
       '<strong>Marge, slagschaduw en beeldverhouding</strong> – vierkant, 4:5, 16:9 of 9:16 – met een live voorvertoning.',
       '<strong>Video-opnamen in HEVC,</strong> met een transparante achtergrond als je het kader behoudt.',
     ],
-    alt: 'De instellingen van PeekGlass, tabblad Opnamen: een voorvertoning van een iPhone met kader op een zonsondergangverloop, de achtergrondkleuren en -verlopen, en de opties voor marge, slagschaduw en beeldverhouding.',
   },
 
   how: {
@@ -136,6 +135,33 @@ export default {
       { title: 'Geen account, geen tracking', body: 'Geen registratie, geen analyse, geen advertenties. Aansluiten en klaar.' },
     ],
     link: 'Lees het privacybeleid',
+  },
+
+  demo: {
+    label: 'Interactieve demo: een iPhone met een kabel aangesloten op een Mac, met het scherm in een PeekGlass-venster',
+    hint: 'Nu jij: tik op een app op de iPhone.',
+    homeScreen: 'Terug naar het beginscherm',
+    apps: ['Galerij', 'Muziek', 'Grafieken', 'Spel'],
+  },
+
+  studio: {
+    tryIt: 'Probeer het',
+    device: 'Apparaat',
+    pictures: 'Afbeeldingen',
+  },
+
+  faq: {
+    eyebrow: 'Vragen',
+    title: 'Goed om te weten.',
+    items: [
+      { q: 'Kan ik mijn iPhone vanaf de Mac bedienen?', a: 'Nee, PeekGlass laat je apparaat zien, het bedient het niet. Je blijft tikken en vegen op de iPhone of iPad zelf, en je Mac toont elke beweging. Juist daardoor is het ideaal voor demo’s en lessen.' },
+      { q: 'Werkt het via wifi?', a: 'Nee, PeekGlass heeft een USB-kabel nodig. Zo blijft het beeld scherp en vloeiend, en gaat er niets over een netwerk. Verschijnt er niets? Probeer een andere kabel, want sommige laden alleen op.' },
+      { q: 'Met welke apparaten werkt het?', a: 'Met iPhone en iPad, elk in een eigen rand: van iPhone SE tot iPhone 18 Pro, de iPads en iPhone Duo. Je Mac heeft macOS 27 of nieuwer nodig.' },
+      { q: 'Waarom vraagt PeekGlass om de camera en microfoon?', a: 'macOS levert het beeld en geluid van een aangesloten apparaat zoals die van een camera en een microfoon, dus dat is de toestemming die PeekGlass nodig heeft. De eigen camera en microfoon van je Mac zet het nooit aan.' },
+      { q: 'Waar komen mijn schermafbeeldingen en opnamen terecht?', a: 'Schermafbeeldingen worden bewaard in je map Afbeeldingen en naar het klembord gekopieerd; opnamen gaan naar Films. In Instellingen › Bewaren kun je elke andere map kiezen.' },
+      { q: 'Is PeekGlass echt gratis?', a: 'Ja. Geen prijs, geen aankopen in de app, geen advertenties en geen account. PeekGlass is ook open source: de code staat <a href="{source}">op GitHub</a>.' },
+      { q: 'Kan ik het ook zonder App Store krijgen?', a: 'Ja: de directe download is dezelfde app, door Apple genotariseerd. Alleen de App Store-versie werkt zichzelf bij; bij de directe download installeer je nieuwe versies zelf.' },
+    ],
   },
 
   cta: {
