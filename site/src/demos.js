@@ -110,7 +110,8 @@ function setupDemo(demo) {
   new MutationObserver(syncFocusable).observe(demo, { attributes: true, attributeFilter: ['data-screen'] });
   syncFocusable();
 
-  // The cable runs from the bottom of the iPhone to the Mac's stand, whatever the layout.
+  // The cable lies on the desk: from the bottom of the iPhone, sagging a little toward the
+  // viewer, into the back of the display's foot.
   const stage = demo.querySelector('.demo__stage');
   const svg = demo.querySelector('.demo__cable');
   const routeCable = () => {
@@ -118,12 +119,11 @@ function setupDemo(demo) {
     const phone = demo.querySelector('.demo__hand .phone').getBoundingClientRect();
     const stand = demo.querySelector('.demo__stand').getBoundingClientRect();
     const x0 = phone.left + phone.width / 2 - box.left;
-    const y0 = phone.bottom - box.top - phone.width * 0.02;
-    const x1 = stand.left + stand.width * (x0 < stand.left - box.left ? 0.25 : 0.75) - box.left;
-    const y1 = stand.bottom - box.top - 1;
-    const drop = box.height * 0.08;
-    const rise = Math.max(drop, (y0 - y1) * 0.9);
-    const d = `M${x0} ${y0} C ${x0} ${y0 + drop}, ${x1} ${y1 + rise}, ${x1} ${y1}`;
+    const y0 = phone.bottom - box.top - phone.height * 0.01;
+    const x1 = stand.left + stand.width / 2 - box.left;
+    const y1 = stand.bottom - box.top - stand.height * 0.06;
+    const sag = box.height * 0.07;
+    const d = `M${x0} ${y0} C ${x0} ${y0 + sag}, ${x1 - (x1 - x0) * 0.35} ${y1 + sag}, ${x1} ${y1}`;
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
     svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
   };

@@ -422,13 +422,11 @@ button {
 
 /* ---------- Shared type ---------- */
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 1.1rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  background: color-mix(in oklch, var(--accent, var(--ink-2)) 11%, transparent);
-  font-size: 0.875rem;
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.3125rem);
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--accent, var(--ink-2));
 }
 .section__title {
@@ -497,11 +495,11 @@ button {
    App Store badge first, at least 40px tall, with clear space of a quarter of the badge height,
    and never modified or animated. */
 .badges {
-  --badge-h: 48px;
+  --badge-h: clamp(44px, 40px + 0.6vw, 48px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: calc(var(--badge-h) / 2);
+  gap: calc(var(--badge-h) / 4);
   margin: 0;
   padding: calc(var(--badge-h) / 4);
 }
@@ -568,13 +566,12 @@ button {
 .glance__list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  gap: 2.25rem 1.5rem;
+  padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 .glance__list li {
-  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  box-shadow: -1px -1px 0 rgb(255 255 255 / 0.16);
+  padding: 0;
 }
 .glance__list strong {
   display: block;
@@ -585,9 +582,11 @@ button {
 }
 .glance__list span {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
+  max-width: 14em;
   font-size: 0.9375rem;
-  color: rgb(255 255 255 / 0.72);
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.66);
 }
 @media (min-width: 760px) {
   .glance__list {
@@ -635,15 +634,16 @@ button {
   position: absolute;
   left: 0;
   top: 0.3em;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  background: var(--accent, var(--violet)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: var(--accent, var(--violet));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .card {
-  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+  border-radius: var(--radius-lg);
 }
 .card--glass {
   background: var(--bg-alt);
@@ -1125,7 +1125,7 @@ button {
   }
 }
 .cards .card {
-  background: var(--bg-alt);
+  background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 /* Uneven tiles: the wide ones step across the rows. */
@@ -1136,14 +1136,13 @@ button {
     grid-column: span 2;
   }
   .cards .card:nth-child(1) {
-    background: linear-gradient(135deg, color-mix(in oklch, var(--violet) 14%, var(--bg-alt)), var(--bg-alt) 60%);
+    background: linear-gradient(135deg, color-mix(in oklch, var(--violet) 12%, var(--surface)), var(--surface) 60%);
   }
 }
 .cards .card__icon {
-  box-sizing: content-box;
-  padding: 10px;
-  border-radius: 10px;
-  background: color-mix(in oklch, var(--accent, var(--blue)) 13%, transparent);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 1.25rem;
 }
 .cards .card:nth-child(3n + 1) { --accent: var(--violet); }
 .cards .card:nth-child(3n + 2) { --accent: var(--blue); }
