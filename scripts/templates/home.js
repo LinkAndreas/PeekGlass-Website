@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { site } from '../../content/site.js';
 import devices from '../../content/devices.json' with { type: 'json' };
 import { captureStudio, frameStudio, mirrorDemo } from './demos.js';
+import { releases } from '../../content/releases.js';
 import { renderDocument, storeBadge } from './layout.js';
 import { asset, escapeHtml, fill, languages, preferredLanguagesScript, rel, routes } from './util.js';
 
@@ -72,7 +73,8 @@ export function renderHome(lang, t) {
     operatingSystem: 'macOS 27',
     description: t.meta.description,
     url: site.url + dir,
-    downloadUrl: site.appStoreUrl,
+    downloadUrl: site.appStoreLive ? site.appStoreUrl : site.directDownloadUrl,
+    softwareVersion: releases[0].version,
     image: `${site.url}${asset('og-image.png')}`,
     inLanguage: site.languages.map((l) => l.tag),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -99,7 +101,10 @@ export function renderHome(lang, t) {
               ${storeBadge(t, lang)}
               <a class="link-arrow link-arrow--light" href="#how">${t.hero.secondary}</a>
             </div>
-            <p class="hero__meta intro">${t.hero.meta}</p>
+            <p class="hero__meta intro">${t.hero.meta}</p>${
+              site.appStoreLive ? '' : `
+            <p class="hero__soon intro">${t.common.appStoreSoon}</p>`
+            }
           </div>
 
           <div class="hero__stage">
@@ -235,10 +240,10 @@ export function renderHome(lang, t) {
           <div class="cta__drop">
             <img class="cta__icon reveal" src="${asset('/images/icon-256.webp')}" width="112" height="112" alt="${escapeHtml(t.cta.iconAlt)}" loading="lazy" />
             <h2 class="cta__title reveal" id="cta-title">${t.cta.title}</h2>
-            <p class="cta__lede reveal">${t.cta.lede}</p>
+            <p class="cta__lede reveal">${site.appStoreLive ? t.cta.lede : t.cta.ledeSoon}</p>
             ${storeBadge(t, lang, { height: 56 })}
             <p class="cta__meta reveal">${t.cta.meta}</p>
-            <p class="cta__note reveal">${t.cta.directNote}</p>
+            <p class="cta__note reveal">${site.appStoreLive ? t.cta.directNote : t.common.appStoreSoon}</p>
           </div>
         </div>
       </section>`;

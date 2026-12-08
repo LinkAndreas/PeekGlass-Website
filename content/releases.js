@@ -1,9 +1,137 @@
-// PeekGlass's Mac App Store releases, newest first, with their release notes in every language.
+// PeekGlass's releases, newest first, with their release notes in every language.
 // Shown on the version history page (/versions/<lang>/). Add a release at the top.
 // `summary` (optional) is the line that introduces the notes; `notes` are the bullet points.
 // Keys are the site's language codes (content/site.js).
 
 export const releases = [
+  {
+    version: '1.2.0',
+    date: '2026-12',
+    notes: {
+      en: [
+        'A welcome window gets you started: what PeekGlass does, the one permission it needs and how to connect. As soon as your iPhone or iPad is connected, it opens in its own framed window.',
+        'The microphone is asked for only the first time your device’s sound plays, so getting started takes a single permission.',
+      ],
+      de: [
+        'Ein Willkommensfenster hilft dir beim Start: was PeekGlass kann, die eine Erlaubnis, die es braucht, und wie du dein Gerät verbindest. Sobald dein iPhone oder iPad verbunden ist, öffnet es sich in seinem eigenen Fenster mit Rahmen.',
+        'Nach dem Mikrofon fragt PeekGlass erst, wenn der Ton deines Geräts zum ersten Mal läuft – für den Start reicht eine einzige Erlaubnis.',
+      ],
+      fr: [
+        'Une fenêtre de bienvenue t’aide à démarrer : ce que fait PeekGlass, la seule autorisation nécessaire et comment brancher ton appareil. Dès que ton iPhone ou ton iPad est connecté, il s’ouvre dans sa propre fenêtre, avec son cadre.',
+        'Le micro n’est demandé que la première fois que le son de ton appareil est lu : pour démarrer, une seule autorisation suffit.',
+      ],
+      es: [
+        'Una ventana de bienvenida te ayuda a empezar: qué hace PeekGlass, el único permiso que necesita y cómo conectar tu dispositivo. En cuanto conectas tu iPhone o iPad, se abre en su propia ventana con marco.',
+        'El micrófono solo se pide la primera vez que suena tu dispositivo, así que para empezar basta con un permiso.',
+      ],
+      it: [
+        'Una finestra di benvenuto ti aiuta a iniziare: cosa fa PeekGlass, l’unica autorizzazione che gli serve e come collegare il dispositivo. Appena il tuo iPhone o iPad è collegato, si apre nella sua finestra con la cornice.',
+        'Il microfono viene chiesto solo la prima volta che si sente l’audio del dispositivo: per iniziare basta un’autorizzazione.',
+      ],
+      'pt-br': [
+        'Uma janela de boas-vindas ajuda você a começar: o que o PeekGlass faz, a única permissão de que precisa e como conectar o aparelho. Assim que o iPhone ou iPad é conectado, ele abre na própria janela, com moldura.',
+        'O microfone só é pedido na primeira vez que o som do aparelho toca, então para começar basta uma permissão.',
+      ],
+      nl: [
+        'Een welkomstvenster helpt je op weg: wat PeekGlass doet, de enige toestemming die het nodig heeft en hoe je je apparaat aansluit. Zodra je iPhone of iPad verbonden is, opent die in een eigen venster met kader.',
+        'PeekGlass vraagt pas om de microfoon als het geluid van je apparaat voor het eerst klinkt, dus voor de start is één toestemming genoeg.',
+      ],
+      ja: [
+        'ようこそウインドウで、すぐに使い始められます。PeekGlassでできること、必要なアクセス許可、デバイスの接続方法を案内し、iPhoneやiPadが接続されると、フレーム付きの専用ウインドウで開きます。',
+        'マイクの許可は、デバイスのサウンドが初めて再生されるときにだけ求めます。使い始めに必要な許可はひとつだけです。',
+      ],
+      ko: [
+        '환영 윈도우가 시작을 도와줘요. PeekGlass로 할 수 있는 일, 필요한 권한 하나, 기기 연결 방법을 안내하고, iPhone이나 iPad가 연결되면 프레임이 있는 전용 윈도우에서 바로 열려요.',
+        '마이크 권한은 기기의 소리가 처음 재생될 때만 요청해요. 시작할 때는 권한 하나면 충분해요.',
+      ],
+      zh: [
+        '全新的欢迎窗口帮你快速上手：介绍 PeekGlass 的功能、所需的一项权限以及如何连接设备。iPhone 或 iPad 一连接，就会在带边框的独立窗口中打开。',
+        '只有在第一次播放设备声音时才会请求麦克风权限，因此开始使用只需一项权限。',
+      ],
+      ru: [
+        'Окно приветствия поможет начать: что умеет PeekGlass, какое единственное разрешение ему нужно и как подключить устройство. Как только iPhone или iPad подключится, он откроется в собственном окне с рамкой.',
+        'Доступ к микрофону запрашивается только тогда, когда звук устройства впервые зазвучит, так что для начала хватит одного разрешения.',
+      ],
+    },
+  },
+  {
+    version: '1.1.1',
+    date: '2026-12',
+    notes: {
+      en: [
+        'PeekGlass is now also available as a direct download, notarized by Apple.',
+      ],
+      de: [
+        'PeekGlass gibt es jetzt auch als direkten Download, notarisiert von Apple.',
+      ],
+      fr: [
+        'PeekGlass est désormais aussi disponible en téléchargement direct, notarié par Apple.',
+      ],
+      es: [
+        'PeekGlass ya está disponible también como descarga directa, notarizada por Apple.',
+      ],
+      it: [
+        'PeekGlass ora è disponibile anche come download diretto, autenticato da Apple.',
+      ],
+      'pt-br': [
+        'O PeekGlass agora também está disponível para download direto, autenticado pela Apple.',
+      ],
+      nl: [
+        'PeekGlass is nu ook te downloaden buiten de App Store, genotariseerd door Apple.',
+      ],
+      ja: [
+        'PeekGlassを、Appleの公証済みの直接ダウンロード版でも入手できるようになりました。',
+      ],
+      ko: [
+        '이제 Apple의 공증을 받은 직접 다운로드 버전으로도 PeekGlass를 받을 수 있어요.',
+      ],
+      zh: [
+        'PeekGlass 现在也提供直接下载版本，已经过 Apple 公证。',
+      ],
+      ru: [
+        'PeekGlass теперь можно скачать и напрямую — версия заверена Apple.',
+      ],
+    },
+  },
+  {
+    version: '1.1.0',
+    date: '2026-12',
+    notes: {
+      en: [
+        'Redesigned Settings: a live preview beside every choice, one step at a time, and options that depend on others are dimmed with the reason why.',
+      ],
+      de: [
+        'Neu gestaltete Einstellungen: eine Live-Vorschau neben jeder Auswahl, ein Schritt nach dem anderen, und Optionen, die von anderen abhängen, sind gedimmt – mit dem Grund dafür.',
+      ],
+      fr: [
+        'Réglages repensés : un aperçu en direct à côté de chaque choix, une étape à la fois, et les options qui dépendent d’autres sont estompées, avec la raison.',
+      ],
+      es: [
+        'Ajustes rediseñados: una vista previa en directo junto a cada opción, un paso cada vez, y las opciones que dependen de otras aparecen atenuadas con el motivo.',
+      ],
+      it: [
+        'Impostazioni ridisegnate: un’anteprima dal vivo accanto a ogni scelta, un passo alla volta, e le opzioni che dipendono da altre appaiono attenuate con il motivo.',
+      ],
+      'pt-br': [
+        'Ajustes redesenhados: uma prévia ao vivo ao lado de cada opção, um passo de cada vez, e opções que dependem de outras ficam esmaecidas, com o motivo.',
+      ],
+      nl: [
+        'Vernieuwde instellingen: een live voorvertoning naast elke keuze, één stap tegelijk, en opties die van andere afhangen zijn gedimd, met de reden erbij.',
+      ],
+      ja: [
+        '設定を一新：各項目の横にライブプレビューを表示し、1ステップずつ選べるようにしました。ほかの設定に依存する項目は、その理由とともに淡色で表示されます。',
+      ],
+      ko: [
+        '새롭게 디자인된 설정: 모든 선택 옆에 실시간 미리보기가 있고, 한 단계씩 고를 수 있으며, 다른 설정에 따라 달라지는 옵션은 그 이유와 함께 흐리게 표시돼요.',
+      ],
+      zh: [
+        '重新设计的设置：每个选项旁都有实时预览，一次一步，依赖其他设置的选项会变暗并说明原因。',
+      ],
+      ru: [
+        'Обновлённые настройки: живой предпросмотр рядом с каждым выбором, по одному шагу за раз, а параметры, зависящие от других, приглушены — с объяснением почему.',
+      ],
+    },
+  },
   {
     version: '1.0.0',
     date: '2026-12',

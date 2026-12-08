@@ -1,4 +1,4 @@
-// Version history: every App Store release with its notes, from content/releases.js.
+// Version history: every release with its notes, from content/releases.js.
 import { releases } from '../../content/releases.js';
 import { renderDocument } from './layout.js';
 import { colon, languageName, languages, languageTag, rel, routes } from './util.js';

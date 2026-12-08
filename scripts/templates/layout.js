@@ -26,6 +26,11 @@ const downloadIcon =
 
 /** The "Download on the App Store" badge, followed by the direct (DMG) download. `height` in CSS pixels (min. 40). */
 export function storeBadge(t, lang, { height = 48 } = {}) {
+  if (!site.appStoreLive) {
+    return `<div class="badges" style="--badge-h: ${height}px">
+              <a class="download-button" href="${site.directDownloadUrl}" aria-label="${t.common.downloadForMacLabel}">${downloadIcon}<span>${t.common.downloadForMac}</span></a>
+            </div>`;
+  }
   const width = Math.round(height * badgeRatio[lang]);
   return `<div class="badges" style="--badge-h: ${height}px">
               <a class="badge" href="${site.appStoreUrl}"><img src="${asset(`/images/badges/${badgeFile(lang)}`)}" width="${width}" height="${height}" alt="${t.common.appStoreBadge}" /></a>
