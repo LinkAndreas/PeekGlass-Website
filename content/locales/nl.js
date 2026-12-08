@@ -145,7 +145,6 @@ export default {
   },
 
   studio: {
-    tryIt: 'Probeer het',
     device: 'Apparaat',
     pictures: 'Afbeeldingen',
   },

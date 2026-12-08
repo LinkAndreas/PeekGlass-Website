@@ -145,7 +145,6 @@ export default {
   },
 
   studio: {
-    tryIt: 'Provalo',
     device: 'Dispositivo',
     pictures: 'Immagini',
   },

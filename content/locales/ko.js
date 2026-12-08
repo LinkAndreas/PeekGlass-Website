@@ -145,7 +145,6 @@ export default {
   },
 
   studio: {
-    tryIt: '직접 해 보기',
     device: '기기',
     pictures: '사진',
   },
