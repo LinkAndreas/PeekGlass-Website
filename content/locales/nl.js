@@ -20,6 +20,9 @@ export default {
     appStoreBadge: 'Download in de App Store',
     directDownload: 'Directe download',
     directDownloadLabel: 'PeekGlass downloaden als schijfkopie (DMG), zonder App Store',
+    downloadForMac: 'Download voor Mac',
+    downloadForMacLabel: 'Download PeekGlass voor Mac als schijfkopie (DMG)',
+    appStoreSoon: 'Binnenkort in de Mac App Store',
     language: 'Taal',
     chooseLanguage: 'Kies taal',
     home: 'Home',
@@ -85,7 +88,7 @@ export default {
       },
       {
         title: 'Ontgrendel hem',
-        body: 'Ontgrendel het apparaat. Geef PeekGlass de eerste keer toestemming om het te gebruiken als je Mac daarom vraagt.',
+        body: 'Ontgrendel het apparaat. De eerste keer helpt PeekGlass je op weg en vraagt het om de enige toestemming die het nodig heeft.',
       },
       {
         title: 'Daar is hij',
@@ -156,7 +159,7 @@ export default {
       { q: 'Kan ik mijn iPhone vanaf de Mac bedienen?', a: 'Nee, PeekGlass laat je apparaat zien, het bedient het niet. Je blijft tikken en vegen op de iPhone of iPad zelf, en je Mac toont elke beweging. Juist daardoor is het ideaal voor demo’s en lessen.' },
       { q: 'Werkt het via wifi?', a: 'Nee, PeekGlass heeft een USB-kabel nodig. Zo blijft het beeld scherp en vloeiend, en gaat er niets over een netwerk. Verschijnt er niets? Probeer een andere kabel, want sommige laden alleen op.' },
       { q: 'Met welke apparaten werkt het?', a: 'Met iPhone en iPad, elk in een eigen rand: van iPhone SE tot iPhone 18 Pro, de iPads en iPhone Duo. Je Mac heeft macOS 27 of nieuwer nodig.' },
-      { q: 'Waarom vraagt PeekGlass om de camera en microfoon?', a: 'macOS levert het beeld en geluid van een aangesloten apparaat zoals die van een camera en een microfoon, dus dat is de toestemming die PeekGlass nodig heeft. De eigen camera en microfoon van je Mac zet het nooit aan.' },
+      { q: 'Waarom vraagt PeekGlass om de camera en microfoon?', a: 'macOS levert het beeld van een aangesloten apparaat zoals dat van een camera, dus vraagt PeekGlass bij het instellen om toegang tot de camera. Het geluid komt binnen zoals dat van een microfoon; daarom vraagt PeekGlass daar pas om de eerste keer dat er geluid klinkt. Zeg je nee, dan zie je nog steeds alles. De eigen camera en microfoon van je Mac zet het nooit aan.' },
       { q: 'Waar komen mijn schermafbeeldingen en opnamen terecht?', a: 'Schermafbeeldingen worden bewaard in je map Afbeeldingen en naar het klembord gekopieerd; opnamen gaan naar Films. In Instellingen › Bewaren kun je elke andere map kiezen.' },
       { q: 'Is PeekGlass echt gratis?', a: 'Ja. Geen prijs, geen aankopen in de app, geen advertenties en geen account. PeekGlass is ook open source: de code staat <a href="{source}">op GitHub</a>.' },
       { q: 'Kan ik het ook zonder App Store krijgen?', a: 'Ja: de directe download is dezelfde app, door Apple genotariseerd. Alleen de App Store-versie werkt zichzelf bij; bij de directe download installeer je nieuwe versies zelf.' },
@@ -167,6 +170,7 @@ export default {
     iconAlt: 'Het appsymbool van PeekGlass',
     title: 'Je iPhone,<br />gewoon op je Mac.',
     lede: 'PeekGlass is gratis in de Mac App Store.',
+    ledeSoon: 'PeekGlass is gratis. Download het nu – de App Store-versie komt eraan.',
     meta: 'Vereist macOS 27 of nieuwer · Beschikbaar in 11 talen',
     directNote: 'Liever zonder App Store? De directe download is door Apple genotariseerd, maar werkt zichzelf niet bij.',
   },
@@ -185,8 +189,8 @@ export default {
 
   versions: {
     title: 'Versiegeschiedenis',
-    lede: 'Wat er nieuw is in elke versie van PeekGlass in de Mac App Store.',
-    description: 'Elke versie van PeekGlass in de Mac App Store en wat die bracht – iPhone en iPad spiegelen op de Mac.',
+    lede: 'Wat er nieuw is in elke versie van PeekGlass.',
+    description: 'Elke versie van PeekGlass en wat die bracht – iPhone en iPad spiegelen op de Mac.',
     version: 'Versie',
   },
 

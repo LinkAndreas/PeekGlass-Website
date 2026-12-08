@@ -20,6 +20,9 @@ export default {
     appStoreBadge: '在 App Store 下载',
     directDownload: '直接下载',
     directDownloadLabel: '不通过 App Store，以磁盘映像（DMG）下载 PeekGlass',
+    downloadForMac: '下载 Mac 版',
+    downloadForMacLabel: '以磁盘映像（DMG）下载 Mac 版 PeekGlass',
+    appStoreSoon: '即将登陆 Mac App Store',
     language: '语言',
     chooseLanguage: '选择语言',
     home: '首页',
@@ -85,7 +88,7 @@ export default {
       },
       {
         title: '解锁设备',
-        body: '解锁设备。首次使用时，在 Mac 询问时允许 PeekGlass 使用该设备。',
+        body: '解锁设备。首次使用时，PeekGlass 会引导你完成设置，并只请求它所需的一项权限。',
       },
       {
         title: '即刻呈现',
@@ -156,7 +159,7 @@ export default {
       { q: '我能在 Mac 上控制 iPhone 吗？', a: '不能。PeekGlass 只显示你的设备，不控制它。你仍在 iPhone 或 iPad 上轻点和轻扫，Mac 会显示每一个动作。正因如此，它非常适合演示和教学。' },
       { q: '能通过无线局域网使用吗？', a: '不能，PeekGlass 需要 USB 线缆。这样画面清晰流畅，也没有任何内容经过网络传输。如果没有画面，请换一根线缆试试，有些线缆只能充电。' },
       { q: '支持哪些设备？', a: '支持 iPhone 和 iPad，每台设备都有对应的边框：从 iPhone SE 到 iPhone 18 Pro，还有各款 iPad 和 iPhone Duo。Mac 需要 macOS 27 或更高版本。' },
-      { q: '为什么 PeekGlass 要请求摄像头和麦克风权限？', a: 'macOS 会像传递摄像头和麦克风的信号一样，传递已连接设备的画面和声音，所以 PeekGlass 需要这项权限。它从不打开你 Mac 自己的摄像头或麦克风。' },
+      { q: '为什么 PeekGlass 要请求摄像头和麦克风权限？', a: 'macOS 会像传递摄像头画面一样传递已连接设备的画面，所以 PeekGlass 会在设置时请求摄像头权限。声音则像麦克风一样传递，因此 PeekGlass 只在第一次播放声音时才请求麦克风权限。即使拒绝，你仍能看到全部画面。它从不打开你 Mac 自己的摄像头或麦克风。' },
       { q: '截屏和录制内容存储在哪里？', a: '截屏会存储到“图片”文件夹并拷贝到剪贴板；录制内容会存储到“影片”。你可以在“设置” › “存储”中选择其他任何文件夹。' },
       { q: 'PeekGlass 真的免费吗？', a: '是的。不收费、没有 App 内购买、没有广告，也不需要账户。PeekGlass 还是开源的：代码在 <a href="{source}">GitHub</a> 上。' },
       { q: '不通过 App Store 也能获取吗？', a: '可以：直接下载版是同一个 App，已经过 Apple 公证。只有 App Store 版会自动更新；使用直接下载版时，需要你自行安装新版本。' },
@@ -167,6 +170,7 @@ export default {
     iconAlt: 'PeekGlass App 图标',
     title: '把你的 iPhone，<br />搬到 Mac 上。',
     lede: 'PeekGlass 可在 Mac App Store 免费下载。',
+    ledeSoon: 'PeekGlass 免费提供。现在就下载吧——App Store 版本即将推出。',
     meta: '需要 macOS 27 或更高版本 · 支持 11 种语言',
     directNote: '不想使用 App Store？直接下载版已经过 Apple 公证，但不会自动更新。',
   },
@@ -185,8 +189,8 @@ export default {
 
   versions: {
     title: '版本历史',
-    lede: 'Mac App Store 上 PeekGlass 每个版本的新功能。',
-    description: 'Mac App Store 上 PeekGlass 的每一个版本及其带来的新功能——在 Mac 上镜像 iPhone 和 iPad。',
+    lede: 'PeekGlass 每个版本的新功能。',
+    description: 'PeekGlass 的每一个版本及其带来的新功能——在 Mac 上镜像 iPhone 和 iPad。',
     version: '版本',
   },
 

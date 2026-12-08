@@ -20,6 +20,9 @@ export default {
     appStoreBadge: 'Scarica su App Store',
     directDownload: 'Download diretto',
     directDownloadLabel: 'Scarica PeekGlass come immagine disco (DMG), senza App Store',
+    downloadForMac: 'Scarica per Mac',
+    downloadForMacLabel: 'Scarica PeekGlass per Mac come immagine disco (DMG)',
+    appStoreSoon: 'Presto su Mac App Store',
     language: 'Lingua',
     chooseLanguage: 'Scegli la lingua',
     home: 'Home',
@@ -85,7 +88,7 @@ export default {
       },
       {
         title: 'Sbloccalo',
-        body: 'Sblocca il dispositivo. La prima volta, consenti a PeekGlass di usarlo quando il Mac te lo chiede.',
+        body: 'Sblocca il dispositivo. La prima volta, PeekGlass ti guida e ti chiede l’unica autorizzazione che gli serve.',
       },
       {
         title: 'Eccolo',
@@ -156,7 +159,7 @@ export default {
       { q: 'Posso controllare l’iPhone dal Mac?', a: 'No: PeekGlass mostra il dispositivo, non lo controlla. Continui a toccare e scorrere sull’iPhone o sull’iPad, e il Mac mostra ogni movimento. È proprio questo a renderlo perfetto per demo e lezioni.' },
       { q: 'Funziona via Wi-Fi?', a: 'No, PeekGlass ha bisogno di un cavo USB. Così l’immagine resta nitida e fluida, e niente passa da una rete. Se non compare nulla, prova un altro cavo: alcuni servono solo a ricaricare.' },
       { q: 'Con quali dispositivi funziona?', a: 'Con iPhone e iPad, ognuno nella sua cornice: da iPhone SE a iPhone 18 Pro, gli iPad e iPhone Duo. Sul Mac serve macOS 27 o versione successiva.' },
-      { q: 'Perché PeekGlass chiede l’accesso a fotocamera e microfono?', a: 'macOS fornisce l’immagine e l’audio di un dispositivo collegato come quelli di una fotocamera e di un microfono, quindi è questa l’autorizzazione che serve a PeekGlass. Non accende mai la fotocamera né il microfono del Mac.' },
+      { q: 'Perché PeekGlass chiede l’accesso a fotocamera e microfono?', a: 'macOS fornisce l’immagine di un dispositivo collegato come quella di una fotocamera, quindi PeekGlass ti chiede l’accesso alla fotocamera durante la configurazione. L’audio arriva come quello di un microfono, e PeekGlass lo chiede solo la prima volta che viene riprodotto. Se rifiuti, vedi comunque tutto. Non accende mai la fotocamera né il microfono del Mac.' },
       { q: 'Dove finiscono istantanee e registrazioni?', a: 'Le istantanee vengono salvate nella cartella Immagini e copiate negli appunti; le registrazioni vanno in Filmati. In Impostazioni › Salvataggio puoi scegliere qualsiasi altra cartella.' },
       { q: 'PeekGlass è davvero gratis?', a: 'Sì. Nessun prezzo, nessun acquisto in-app, nessuna pubblicità e nessun account. PeekGlass è anche open source: il codice è <a href="{source}">su GitHub</a>.' },
       { q: 'Posso averlo senza App Store?', a: 'Sì: il download diretto è la stessa app, autenticata da Apple. Solo la versione dell’App Store si aggiorna da sola; con il download diretto installi tu le nuove versioni.' },
@@ -167,6 +170,7 @@ export default {
     iconAlt: 'Icona dell’app PeekGlass',
     title: 'Il tuo iPhone,<br />direttamente sul tuo Mac.',
     lede: 'PeekGlass è gratuito su Mac App Store.',
+    ledeSoon: 'PeekGlass è gratuito. Scaricalo subito: la versione per App Store è in arrivo.',
     meta: 'Richiede macOS 27 o versioni successive · Disponibile in 11 lingue',
     directNote: 'Preferisci fare a meno dell’App Store? Il download diretto è autenticato da Apple, ma non si aggiorna da solo.',
   },
@@ -185,8 +189,8 @@ export default {
 
   versions: {
     title: 'Cronologia versioni',
-    lede: 'Le novità di ogni versione di PeekGlass su Mac App Store.',
-    description: 'Ogni versione di PeekGlass pubblicata su Mac App Store e cosa ha portato – duplicazione di iPhone e iPad per Mac.',
+    lede: 'Le novità di ogni versione di PeekGlass.',
+    description: 'Ogni versione di PeekGlass e cosa ha portato – duplicazione di iPhone e iPad per Mac.',
     version: 'Versione',
   },
 

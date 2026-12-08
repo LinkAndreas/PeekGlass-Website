@@ -543,6 +543,40 @@ button {
   stroke-linejoin: round;
 }
 
+/* Until PeekGlass is on the App Store: the direct download takes the badge's place, as a white
+   button of the same height; the App Store is announced under it. */
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  height: var(--badge-h);
+  padding-inline: calc(var(--badge-h) * 0.45);
+  border-radius: calc(var(--badge-h) / 2);
+  background: #fff;
+  color: #1d1d1f;
+  font-size: calc(var(--badge-h) * 0.36);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.download-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.download-button:active {
+  transform: none;
+}
+.download-button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ---------- Devices ---------- */
 .device {
   position: relative;
@@ -1091,6 +1125,11 @@ button {
   margin-top: 0.75rem;
   font-size: 0.875rem;
   color: rgb(255 255 255 / 0.62);
+}
+.hero__soon {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.45);
 }
 
 .hero__stage {
