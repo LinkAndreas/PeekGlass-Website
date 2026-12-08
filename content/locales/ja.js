@@ -20,6 +20,9 @@ export default {
     appStoreBadge: 'App Storeからダウンロード',
     directDownload: '直接ダウンロード',
     directDownloadLabel: 'App Storeを使わずにPeekGlassをディスクイメージ（DMG）でダウンロード',
+    downloadForMac: 'Mac版をダウンロード',
+    downloadForMacLabel: 'PeekGlassのMac版をディスクイメージ（DMG）でダウンロード',
+    appStoreSoon: 'Mac App Storeに近日登場',
     language: '言語',
     chooseLanguage: '言語を選択',
     home: 'ホーム',
@@ -85,7 +88,7 @@ export default {
       },
       {
         title: 'ロックを解除',
-        body: 'デバイスのロックを解除します。初回は、Macに確認されたらPeekGlassによる使用を許可してください。',
+        body: 'デバイスのロックを解除します。初回は、PeekGlassが設定を案内し、必要なアクセス許可をひとつだけ求めます。',
       },
       {
         title: 'すぐに表示',
@@ -156,7 +159,7 @@ export default {
       { q: 'MacからiPhoneを操作できますか？', a: 'いいえ。PeekGlassはデバイスの画面を表示するアプリで、操作はしません。タップやスワイプはiPhoneやiPadの上で行い、その動きがすべてMacに映ります。だからこそ、デモや授業にぴったりです。' },
       { q: 'Wi-Fiで使えますか？', a: 'いいえ。PeekGlassにはUSBケーブルが必要です。そのため映像は鮮明でなめらかで、ネットワークを通るものは何もありません。何も表示されない場合は、別のケーブルを試してください。充電専用のケーブルもあります。' },
       { q: 'どのデバイスで使えますか？', a: 'iPhoneとiPadで使え、それぞれに合ったフレームで表示されます。iPhone SEからiPhone 18 Pro、iPad、iPhone Duoまで対応しています。MacにはmacOS 27以降が必要です。' },
-      { q: 'PeekGlassがカメラとマイクへのアクセスを求めるのはなぜですか？', a: 'macOSは、接続されたデバイスの画面と音声を、カメラやマイクと同じ方法で受け渡します。そのため、PeekGlassにはこのアクセス許可が必要です。Mac本体のカメラやマイクをオンにすることはありません。' },
+      { q: 'PeekGlassがカメラとマイクへのアクセスを求めるのはなぜですか？', a: 'macOSは、接続されたデバイスの画面をカメラと同じ方法で受け渡します。そのため、PeekGlassは設定時にカメラへのアクセスを求めます。サウンドはマイクと同じ方法で届くため、マイクの許可は初めてサウンドが再生されるときにだけ求めます。許可しなくても画面はすべて表示されます。Mac本体のカメラやマイクをオンにすることはありません。' },
       { q: 'スクリーンショットや録画はどこに保存されますか？', a: 'スクリーンショットは「ピクチャ」フォルダに保存され、クリップボードにもコピーされます。録画は「ムービー」に保存されます。「設定」›「保存」で、ほかのフォルダを選ぶこともできます。' },
       { q: 'PeekGlassは本当に無料ですか？', a: 'はい。料金、App内課金、広告、アカウントは一切ありません。PeekGlassはオープンソースで、コードは<a href="{source}">GitHub</a>で公開されています。' },
       { q: 'App Storeを使わずに入手できますか？', a: 'はい。直接ダウンロード版は同じAppで、Appleによる公証を受けています。自動でアップデートされるのはApp Store版だけで、直接ダウンロード版では新しいバージョンをご自身でインストールします。' },
@@ -167,6 +170,7 @@ export default {
     iconAlt: 'PeekGlassのAppアイコン',
     title: 'あなたのiPhoneを、<br />そのままMacに。',
     lede: 'PeekGlassはMac App Storeで無料配信中です。',
+    ledeSoon: 'PeekGlassは無料です。今すぐダウンロードできます。App Store版も近日公開予定です。',
     meta: 'macOS 27以降が必要 · 11言語に対応',
     directNote: 'App Storeを使わない場合は直接ダウンロードもご利用いただけます。Appleの公証済みですが、自動ではアップデートされません。',
   },
@@ -185,8 +189,8 @@ export default {
 
   versions: {
     title: 'バージョン履歴',
-    lede: 'Mac App StoreのPeekGlassの各バージョンの新機能。',
-    description: 'Mac App Storeで公開されたPeekGlassのすべてのリリースと、その内容。iPhoneとiPadをMacにミラーリングするAppです。',
+    lede: 'PeekGlassの各バージョンの新機能。',
+    description: 'PeekGlassのすべてのリリースと、その内容。iPhoneとiPadをMacにミラーリングするAppです。',
     version: 'バージョン',
   },
 

@@ -9,6 +9,11 @@ export const site = {
   url: siteUrl,
   appStoreId,
   appStoreUrl: `https://apps.apple.com/app/id${appStoreId}`,
+  /**
+   * Whether PeekGlass is on the Mac App Store yet. Until it is, the download buttons lead to the
+   * direct download, and the App Store is announced as coming soon. Set to true once it's live.
+   */
+  appStoreLive: false,
   /** Notarized DMG outside the App Store, attached to the latest GitHub release by the app's CI. */
   directDownloadUrl: 'https://github.com/LinkAndreas/PeekGlass/releases/latest/download/PeekGlass.dmg',
   feedbackEmail: 'feedback@linkandreas.de',
