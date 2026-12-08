@@ -184,7 +184,7 @@ export function mirrorDemo(lang, t) {
               <div class="demo__mac" aria-hidden="true">
                 <div class="demo__display">
                   <div class="demo__desktop">
-                    <div class="demo__menubar"><strong>PeekGlass</strong><span></span><span></span><span></span><em>9:41</em></div>
+                    <div class="demo__menubar"><strong>PeekGlass</strong><em>9:41</em></div>
                     <div class="demo__setup">
                       <img src="${asset('/images/icon-256.webp')}" width="64" height="64" alt="" loading="lazy" />
                       <p class="demo__setup-title demo__setup--connect">${app(lang, 'setup.connect.title')}</p>
@@ -213,9 +213,9 @@ export function mirrorDemo(lang, t) {
                   </div>
                   <span class="phone__island"></span>
                 </div>
-                <p class="demo__hint">${t.demo.hint}</p>
               </div>
             </div>
+            <p class="demo__hint"><span>${t.demo.hint}</span></p>
 
             <ol class="demo__steps" role="list">
               ${t.how.steps
@@ -243,14 +243,11 @@ const framedPhone = (date, model = 'pro') => `<div class="phone" data-model="${m
                   <span class="phone__button"></span>
                 </div>`;
 
-const tryIt = (t) => `<p class="try"><span aria-hidden="true">✦</span> ${t.studio.tryIt}</p>`;
-
 /** Frames: switch the device model and the finish, and watch the frame change shape and color. */
 export function frameStudio(lang, t) {
   const date = demoDate(lang);
   const current = finishes.find((f) => f.id === defaultFinish);
   return `<div class="studio" data-studio>
-            ${tryIt(t)}
             <div class="studio__stage" aria-hidden="true">
               ${framedPhone(date)}
             </div>
@@ -282,7 +279,6 @@ export function captureStudio(lang, t) {
   const date = demoDate(lang);
   const saved = app(lang, 'notice.savedTo').replace('%@', t.studio.pictures);
   return `<div class="shot" data-shot data-bg="sunset" data-aspect="fit">
-            ${tryIt(t)}
             <div class="shot__view">
               <div class="shot__stage" aria-hidden="true">
                 <div class="shot__canvas">

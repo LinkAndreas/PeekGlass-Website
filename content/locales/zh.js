@@ -145,7 +145,6 @@ export default {
   },
 
   studio: {
-    tryIt: '试一试',
     device: '设备',
     pictures: '图片',
   },
