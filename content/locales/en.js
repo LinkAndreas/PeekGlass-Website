@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'PeekGlass for Mac',
-    title: 'Your iPhone.<br /><span class="hero__title-glow">On your Mac.</span>',
-    lede: 'Plug in your iPhone or iPad, and its screen and sound appear on your Mac — in a frame that looks just like the real device. Present it, record it, or take a screenshot worth sharing.',
+    title: 'Your iPhone.<br /><span class="hero__title-glow">Mirrored to your Mac.</span>',
+    lede: 'Connect your iPhone or iPad with a cable, and its screen and sound appear live on your Mac — in a window shaped exactly like the device. Present it, record it, or take a screenshot worth sharing.',
     secondary: 'See how it works',
     meta: 'Free · No account · Nothing to install on your iPhone',
-    macAlt: 'A MacBook showing PeekGlass: an iPhone 17 Pro in a titanium frame in its own window, next to the Appearance settings.',
+    macAlt: 'An iPhone 17 Pro in front of a MacBook. The Mac shows the same screen in a PeekGlass window shaped like the iPhone.',
+    live: 'Mirroring live',
+    menus: ['File', 'Edit', 'View', 'Window', 'Help'],
   },
 
   glance: {

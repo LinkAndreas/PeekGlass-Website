@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'PeekGlass，适用于 Mac',
-    title: '你的 iPhone，<br /><span class="hero__title-glow">就在 Mac 上。</span>',
-    lede: '接上 iPhone 或 iPad，它的画面和声音就会出现在 Mac 上——边框看起来和真机一模一样。用来演示、录制，或拍一张值得分享的截屏，都随你。',
+    title: '你的 iPhone，<br /><span class="hero__title-glow">镜像到你的 Mac。</span>',
+    lede: '用线缆连接 iPhone 或 iPad，它的屏幕和声音就会实时出现在 Mac 上，窗口的形状与设备完全一致。用它来演示、录制，或拍下值得分享的截屏。',
     secondary: '了解使用方法',
     meta: '免费 · 无需账户 · iPhone 上无需安装任何东西',
-    macAlt: '运行 PeekGlass 的 MacBook：一台装在钛金属色边框中的 iPhone 17 Pro 显示在独立窗口里，旁边是“外观”设置。',
+    macAlt: 'MacBook 前面的一台 iPhone 17 Pro。Mac 在一个与 iPhone 形状相同的 PeekGlass 窗口中显示同样的屏幕。',
+    live: '正在实时镜像',
+    menus: ['文件', '编辑', '显示', '窗口', '帮助'],
   },
 
   glance: {

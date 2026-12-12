@@ -38,13 +38,14 @@ switcher is remembered and turns this off.
 | `content/site.js` | URLs, App Store ID, developer details, legal effective date, languages (URL code, BCP 47 tag, OG locale) |
 | `content/app-strings.json` | The app's own labels used by the interactive demos (finishes, background, aspect ratio, …) in every language, copied from its String Catalog: `node scripts/sync-app-strings.mjs <path>/PeekGlass/Localizable.xcstrings` |
 | `content/releases.js` | Mac App Store releases with their notes in every language |
-| `content/screenshots/<lang>/` | Window captures from the app, `<window>-<light\|dark>.webp` |
+| `content/screenshots/<lang>/` | Captures of the app's windows and DemoPhone's iPhone screens, for the hero and the App Store (see below) |
 | `content/brand/` | App icon: `icon.png` (its layers from the app's `PeekGlass.icon`, flat) and `icon-rounded.png` (as macOS renders it) |
 | `scripts/templates/` | Page templates (layout, home, legal, versions) and the home page's interactive demos (`demos.js`) |
 | `scripts/render.mjs` | Renders all pages into `site/` and writes `public/sitemap.xml` |
 | `scripts/build-images.mjs` | Icons, the Mac and Settings mockups and the social preview image |
 | `scripts/capture/` | Captures the window screenshots from the app's demo mode |
-| `site/src/` | Client code: styles, nav/reveal/theme (`main.js`), and the live mirroring demo, frame studio and capture playground (`demos.js`, `styles/demos.css`) |
+| `site/src/` | Client code: styles (the hero's MacBook and iPhone in `styles/hero.css`), nav/reveal/theme (`main.js`), and the live mirroring demo, frame studio and capture playground (`demos.js`, `styles/demos.css`) |
+| `tools/DemoPhone/` | DemoPhone, an invented iOS app (music player, focus tracker, team chat) in 11 languages, whose screens the device windows show |
 | `public/` | Static files: images, icons, OG image |
 
 `site/**/*.html`, `public/sitemap.xml` and `public/robots.txt` are generated — edit `content/` or the templates
@@ -52,26 +53,39 @@ instead.
 
 ## Screenshots and mockups
 
-The screenshots come from PeekGlass's demo mode, which shows a pretend iPhone 17 Pro, so no device is needed. Build
-the app in its repository (`NO_OPEN=1 ./build.sh`), then, with Screen Recording allowed for your terminal:
+The hero is real: PeekGlass's own windows, mirroring real iOS screens (the sections below it draw their frames
+in HTML and CSS, so visitors can try finishes and backgrounds). The screens come from
+**DemoPhone** (`tools/DemoPhone`), an invented SwiftUI app made only for this site — a music player, a focus tracker
+and a team chat, in all eleven languages — so no one's real data or apps appear. Capture it in the iOS Simulator
+(needs [XcodeGen](https://github.com/yonaskolb/XcodeGen); boot an iPhone 17 Pro or 18 Pro and an iPad Pro 11″ first):
+
+```bash
+tools/DemoPhone/capture.sh <iphone-simulator-id>=iphone <ipad-simulator-id>=ipad
+```
+
+It saves the screens to `~/Pictures/PeekGlassSite/<lang>/`, where PeekGlass (sandboxed) can read them. Then build
+the app in its repository (`NO_OPEN=1 ./build.sh`) and, with Screen Recording allowed for your terminal:
 
 ```bash
 scripts/capture/capture.sh ~/Development/Swift/PeekGlass/build/PeekGlass.app
 ```
 
-It launches the app in every language and appearance with fixed settings (titanium frame, sunset capture
-background) and saves the device window and the Settings tabs to `content/screenshots/<lang>/`.
+It launches PeekGlass's demo mode in every language with DemoPhone's screens and saves to `content/screenshots/<lang>/`:
+the iPhone window with each screen (`mirror-*`), in each of the eight finishes (`finish-*`), the iPad window, the
+Settings tabs and the welcome window, plus the iPhone screens themselves (`phone-*`).
 
-`npm run images` turns them into the page's images. The hero shows them on a desktop inside Apple's MacBook Neo
-bezel. The bezels are Apple Design Resources, licensed for mock-ups only: they must not be extracted or
-redistributed on their own, so they are **not** in this repository. Download `Bezel-MacBook-Neo` from
-[developer.apple.com/design/resources](https://developer.apple.com/design/resources/), mount it, and run:
+`npm run images` turns them into the hero's images: an iPhone in front of a MacBook in Apple's own bezels (MacBook
+Neo and iPhone 17 Pro in Silver), the device window laid over the Mac's screen. The bezels are Apple Design Resources, licensed for mock-ups only: they must
+not be extracted or redistributed on their own, so they are **not** in this repository. Download `Bezel-MacBook-Neo`
+and `Bezel-iPhone-17` from [developer.apple.com/design/resources](https://developer.apple.com/design/resources/),
+mount them, and run:
 
 ```bash
 BEZELS=/Volumes npm run images
 ```
 
-Without `BEZELS`, the existing Mac mockups are kept.
+Without `BEZELS`, the existing MacBook and iPhone mock-ups are kept. `npm run store` then writes the Mac App Store
+screenshots to `store-screenshots/`.
 
 ## Deploying
 

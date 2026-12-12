@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'Mac用PeekGlass',
-    title: 'あなたのiPhoneを、<br /><span class="hero__title-glow">Macの画面に。</span>',
-    lede: 'iPhoneやiPadをつなぐだけで、その画面とサウンドがMacに。しかも本物のデバイスそっくりのフレームに収まって表示されます。プレゼンに使うのも、録画するのも、共有したくなるスクリーンショットを撮るのも自由です。',
+    title: 'あなたのiPhoneを、<br /><span class="hero__title-glow">そのままMacに。</span>',
+    lede: 'iPhoneやiPadをケーブルでつなぐだけで、その画面とサウンドがMacにライブで映し出されます。ウインドウの形はデバイスそのもの。プレゼンに使うのも、録画するのも、共有したくなるスクリーンショットを撮るのも自由です。',
     secondary: '使い方を見る',
     meta: '無料 · アカウント不要 · iPhoneへのインストール不要',
-    macAlt: 'PeekGlassを表示したMacBook：チタニウムのフレームに収まったiPhone 17 Proが専用のウインドウに表示され、その横に「外観」設定が開いています。',
+    macAlt: 'MacBookの手前に置かれたiPhone 17 Pro。Macには、iPhoneと同じ形のPeekGlassのウインドウに同じ画面が表示されています。',
+    live: 'ライブでミラーリング中',
+    menus: ['ファイル', '編集', '表示', 'ウインドウ', 'ヘルプ'],
   },
 
   glance: {

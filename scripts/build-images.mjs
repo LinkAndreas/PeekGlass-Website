@@ -1,11 +1,11 @@
 // Builds the site's images from content/: icons, the Mac and Settings mockups, and the social preview.
 //
-//   npm run images                     icons, Settings windows and social preview (keeps the Mac mockups)
-//   BEZELS=/Volumes npm run images     also the Mac mockups, with Bezel-MacBook-Neo mounted there
+//   npm run images                     icons, windows and social preview (keeps the MacBook and iPhone mock-ups)
+//   BEZELS=/Volumes npm run images     also the hero's MacBook and iPhone, with Apple's Bezel-MacBook-Neo and
+//                                      Bezel-iPhone-17 disk images mounted there
 //
-// Screenshots live in content/screenshots/<language>/<window>-<light|dark>.webp, taken from the app
-// in that language and appearance (its demo mode, see README.md): the device window (mirror) and the
-// Settings tabs (settings-<tab>), each captured with its own window shadow on a transparent background.
+// Captures live in content/screenshots/<language>/, taken from the app in that language (its demo
+// mode, see README.md and scripts/capture/capture.sh), with DemoPhone's screens (tools/DemoPhone).
 
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { site } from '../content/site.js';
-import { desktop } from './scene.mjs';
+import { menuBar, wallpaper } from './scene.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const brand = path.join(root, 'content/brand');
@@ -22,7 +22,7 @@ const publicDir = path.join(root, 'public');
 const devicesOut = path.join(publicDir, 'images/devices');
 const languages = site.languages.map((l) => l.code);
 const schemes = ['light', 'dark'];
-const screenshot = (lang, name, scheme) => path.join(screensIn, lang, `${name}-${scheme}.webp`);
+const capture = (lang, name) => path.join(screensIn, lang, `${name}.webp`);
 
 await mkdir(path.join(publicDir, 'images'), { recursive: true });
 
@@ -46,27 +46,28 @@ async function writeSizes(image, outBase, widths) {
   }
 }
 
-// Settings windows: the screenshots as they are, shadow included.
-const settings = { screens: ['settings-appearance', 'settings-captures'], widths: [520, 1040] };
-for (const lang of languages) {
-  await mkdir(path.join(devicesOut, lang), { recursive: true });
-  for (const name of settings.screens) {
-    for (const scheme of schemes) {
-      await writeSizes(screenshot(lang, name, scheme), path.join(devicesOut, lang, `${name}-${scheme}`), settings.widths);
-    }
+/** Writes `name` (a capture in content/screenshots) at each width, and records its size once. */
+async function windowSizes(name, out, widths) {
+  for (const lang of languages) {
+    await mkdir(path.join(devicesOut, lang), { recursive: true });
+    await writeSizes(capture(lang, name), path.join(devicesOut, lang, out ?? name), widths);
   }
+  const { width, height } = await sharp(capture('en', name)).metadata();
+  manifest[out ?? name] = { width, height, widths };
 }
-{
-  const { width, height } = await sharp(screenshot('en', settings.screens[0], 'light')).metadata();
-  manifest.settings = { width, height, widths: settings.widths };
-}
-console.log(`settings: ${settings.screens.length} windows per language`);
 
-// The Mac: the desktop composited into Apple's official bezel. The bezels come from Apple Design
-// Resources (developer.apple.com/design/resources) and are licensed for mock-ups only — they must
-// not be extracted or redistributed on their own. So the bare bezel is never copied into this
-// repository; only the finished, flattened mockups are.
-const mac = { bezel: 'Bezel-MacBook-Neo/PNG/MacBook Neo - Silver.png', screens: ['mac-desktop'], widths: [900, 1600, 2200] };
+// The hero's device windows exactly as captured (no shadow; the page adds its own). The rest of the
+// page draws its frames in HTML and CSS (scripts/templates/demos.js).
+for (const screen of ['player', 'activity', 'inbox']) await windowSizes(`mirror-${screen}`, null, [320, 640, 960]);
+console.log('windows: mirrors');
+
+// Apple's official bezels, from Apple Design Resources (developer.apple.com/design/resources). They
+// are licensed for mock-ups only and must not be extracted or redistributed on their own, so the
+// bare bezels are never copied into this repository; only finished, flattened mock-ups are.
+const bezels = {
+  mac: 'Bezel-MacBook-Neo/PNG/MacBook Neo - Silver.png',
+  phone: 'Bezel-iPhone-17/PNG/iPhone 17 Pro/iPhone 17 Pro - Silver - Portrait.png',
+};
 
 /** The bezel's transparent screen area: the region connected to the image center. */
 async function screenArea(file) {
@@ -108,8 +109,9 @@ async function screenArea(file) {
 
 async function inBezel(bezelFile, area, screen) {
   const { width, height, left, top, mask } = area;
+  const fitted = await sharp(screen).resize(area.screenWidth, area.screenHeight, { fit: 'fill' }).toBuffer();
   const layer = await sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: screen, left, top }])
+    .composite([{ input: fitted, left, top }])
     .raw()
     .toBuffer();
   for (let i = 0; i < width * height; i++) layer[i * 4 + 3] = mask[i] ? layer[i * 4 + 3] : 0;
@@ -117,20 +119,43 @@ async function inBezel(bezelFile, area, screen) {
   return sharp(composited).extract(area.bounds).png().toBuffer();
 }
 
-const bezelFile = process.env.BEZELS && path.join(process.env.BEZELS, mac.bezel);
-if (bezelFile && existsSync(bezelFile)) {
-  const area = await screenArea(bezelFile);
+/** The screen's place in the cropped mock-up, in percent, for the page to lay windows over it. */
+const screenBox = (area) => {
+  const pct = (v) => Math.round(v * 10000) / 100;
+  return {
+    left: pct((area.left - area.bounds.left) / area.bounds.width),
+    top: pct((area.top - area.bounds.top) / area.bounds.height),
+    width: pct(area.screenWidth / area.bounds.width),
+    height: pct(area.screenHeight / area.bounds.height),
+  };
+};
+
+const bezel = (name) => process.env.BEZELS && path.join(process.env.BEZELS, bezels[name]);
+if (bezel('mac') && existsSync(bezel('mac')) && existsSync(bezel('phone'))) {
+  // The hero's MacBook: an empty desktop (sunset wallpaper) with PeekGlass's menu bar. The page lays
+  // the device window over it, so the window can change with the iPhone in front.
+  const macArea = await screenArea(bezel('mac'));
+  const widths = [900, 1600, 2200];
   for (const lang of languages) {
-    for (const scheme of schemes) {
-      const screen = await desktop(lang, scheme, area.screenWidth, area.screenHeight);
-      const mockup = await inBezel(bezelFile, area, screen);
-      await writeSizes(mockup, path.join(devicesOut, lang, `mac-desktop-${scheme}`), mac.widths);
+    const t = (await import(`../content/locales/${lang}.js`)).default;
+    const screen = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${macArea.screenWidth}" height="${macArea.screenHeight}">${wallpaper('sunset', macArea.screenWidth, macArea.screenHeight)}${menuBar(lang, t, 'dark', macArea.screenWidth, macArea.screenHeight)}</svg>`,
+    );
+    await writeSizes(await inBezel(bezel('mac'), macArea, screen), path.join(devicesOut, lang, 'mac'), widths);
+  }
+  manifest.mac = { width: macArea.bounds.width, height: macArea.bounds.height, widths, screen: screenBox(macArea) };
+
+  // The iPhone in front, showing the same screens as the window.
+  const phoneArea = await screenArea(bezel('phone'));
+  for (const lang of languages) {
+    for (const screen of ['player', 'activity', 'inbox']) {
+      await writeSizes(await inBezel(bezel('phone'), phoneArea, capture(lang, `phone-${screen}`)), path.join(devicesOut, lang, `phone-${screen}`), [360, 720]);
     }
   }
-  manifest.mac = { width: area.bounds.width, height: area.bounds.height, widths: mac.widths };
-  console.log(`mac: screen ${area.screenWidth}×${area.screenHeight} at ${area.left},${area.top}`);
+  manifest.phone = { width: phoneArea.bounds.width, height: phoneArea.bounds.height, widths: [360, 720] };
+  console.log(`mac: screen ${macArea.screenWidth}×${macArea.screenHeight}; phone: screen ${phoneArea.screenWidth}×${phoneArea.screenHeight}`);
 } else {
-  console.log('mac: BEZELS not set or bezel not found — kept the existing Mac mockups.');
+  console.log('Bezels: BEZELS not set or bezels not found — kept the existing MacBook and iPhone mockups.');
 }
 
 await writeFile(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
@@ -138,7 +163,7 @@ await writeFile(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
 // ---- Social preview (1200×630) ---------------------------------------------------------------
 // The app icon's colors, with the device window beside the name.
 const iconData = `data:image/png;base64,${(await sharp(iconRounded).resize(224).png().toBuffer()).toString('base64')}`;
-const mirror = await sharp(screenshot('en', 'mirror', 'dark')).resize({ height: 560 }).png().toBuffer({ resolveWithObject: true });
+const mirror = await sharp(capture('en', 'finish-orange')).resize({ height: 560 }).png().toBuffer({ resolveWithObject: true });
 const og = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
