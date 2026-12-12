@@ -132,16 +132,19 @@ const screenBox = (area) => {
 
 const bezel = (name) => process.env.BEZELS && path.join(process.env.BEZELS, bezels[name]);
 if (bezel('mac') && existsSync(bezel('mac')) && existsSync(bezel('phone'))) {
-  // The hero's MacBook: an empty desktop (sunset wallpaper) with PeekGlass's menu bar. The page lays
+  // The hero's MacBook: an empty desktop (sunset or dawn wallpaper) with PeekGlass's menu bar. The page lays
   // the device window over it, so the window can change with the iPhone in front.
   const macArea = await screenArea(bezel('mac'));
   const widths = [900, 1600, 2200];
   for (const lang of languages) {
     const t = (await import(`../content/locales/${lang}.js`)).default;
-    const screen = Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${macArea.screenWidth}" height="${macArea.screenHeight}">${wallpaper('sunset', macArea.screenWidth, macArea.screenHeight)}${menuBar(lang, t, 'dark', macArea.screenWidth, macArea.screenHeight)}</svg>`,
-    );
-    await writeSizes(await inBezel(bezel('mac'), macArea, screen), path.join(devicesOut, lang, 'mac'), widths);
+    // Dark: a sunset; light: a dawn in the icon's pastels. The page swaps them with the appearance.
+    for (const [scheme, paper] of [['dark', 'sunset'], ['light', 'light']]) {
+      const screen = Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${macArea.screenWidth}" height="${macArea.screenHeight}">${wallpaper(paper, macArea.screenWidth, macArea.screenHeight)}${menuBar(lang, t, scheme, macArea.screenWidth, macArea.screenHeight)}</svg>`,
+      );
+      await writeSizes(await inBezel(bezel('mac'), macArea, screen), path.join(devicesOut, lang, `mac-${scheme}`), widths);
+    }
   }
   manifest.mac = { width: macArea.bounds.width, height: macArea.bounds.height, widths, screen: screenBox(macArea) };
 
