@@ -1,4 +1,5 @@
 @import './demos.css';
+@import './hero.css';
 
 /* ==========================================================================
    PeekGlass — marketing site
@@ -1002,7 +1003,7 @@ button {
 .hero__copy .intro:nth-child(4) { animation-delay: 0.18s; }
 .hero__copy .intro:nth-child(5) { animation-delay: 0.24s; }
 .hero__copy .intro:nth-child(6) { animation-delay: 0.3s; }
-.hero__mac {
+.hero__stage.intro {
   animation: intro-rise 1.4s 0.2s var(--ease) both;
 }
 @keyframes intro {
@@ -1051,17 +1052,10 @@ button {
   overflow: hidden;
   color: #fff;
   padding-top: calc(52px + clamp(2.5rem, 1.5rem + 4vw, 5rem));
-  /* Ends in the stats strip's color, so the two read as one block. */
-  background: linear-gradient(180deg, var(--deep-1) 0%, var(--deep-2) 45%, var(--deep-3) 80%, var(--deep-4) 100%);
-}
-/* Soft light in the icon's sun and sky colors, behind the phone and the copy. */
-.hero__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  /* Black, with a plum glow under the MacBook; ends in the stats strip's color, so the two read as one block. */
   background:
-    radial-gradient(ellipse 60% 50% at 50% 62%, rgb(240 96 127 / 0.32), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 85% 10%, rgb(251 154 75 / 0.16), transparent 70%);
+    radial-gradient(70% 55% at 50% 78%, #3b1531 0%, #170913 46%, transparent 82%),
+    linear-gradient(180deg, #000 0%, #000 60%, var(--deep-4) 100%);
 }
 .hero__inner {
   position: relative;
@@ -1077,9 +1071,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
-  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
-  font-weight: 500;
-  color: rgb(255 255 255 / 0.82);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  font-weight: 600;
+  color: #d9d9de;
 }
 .hero__icon {
   width: 52px;
@@ -1097,7 +1091,7 @@ button {
   text-wrap: balance;
 }
 .hero__title-glow {
-  background: linear-gradient(95deg, #ffd3a6 0%, #ffa47c 45%, #f6799a 100%);
+  background: linear-gradient(90deg, #ffb38a 0%, #f0607f 50%, #b36bff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1107,7 +1101,7 @@ button {
   max-width: 34em;
   font-size: var(--fs-lede);
   line-height: 1.45;
-  color: rgb(255 255 255 / 0.8);
+  color: #a1a1a6;
   text-wrap: pretty;
 }
 .hero__actions {
@@ -1116,7 +1110,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem 1.5rem;
+  gap: 0.75rem 1rem;
 }
 .hero__actions .badges {
   padding-inline: 0;
@@ -1138,14 +1132,6 @@ button {
   place-items: center;
   padding-bottom: clamp(3rem, 6vw, 4rem);
 }
-.hero__mac {
-  position: relative;
-  z-index: 3;
-  width: min(1100px, 100%);
-  filter: drop-shadow(0 40px 60px rgb(10 3 6 / 0.55));
-}
-
-
 /* ==========================================================================
    Detail cards
    ========================================================================== */

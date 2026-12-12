@@ -7,30 +7,52 @@ import { releases } from '../../content/releases.js';
 import { renderDocument, storeBadge } from './layout.js';
 import { asset, escapeHtml, fill, languages, preferredLanguagesScript, rel, routes } from './util.js';
 
-const deviceSizes = {
-  mac: '(min-width: 1180px) 1100px, 94vw',
-};
-
 /** Languages without their own mockups (public/images/devices/<lang>/) show the English ones. */
 const mockupLanguage = (lang) =>
   existsSync(new URL(`../../public/images/devices/${lang}`, import.meta.url)) ? lang : languages[0];
 
-/**
- * A screenshot of the app (composited by scripts/build-images.mjs), taken from the app running in
- * the page's language. It follows the visitor's light/dark appearance.
- */
-function device(lang, kind, name, { alt, className = '', eager = false }) {
-  const { width, height, widths } = devices[kind];
+function sources(lang, name, widths) {
   const folder = mockupLanguage(lang);
-  const set = (scheme) => widths.map((w) => `${asset(`/images/devices/${folder}/${name}-${scheme}-${w}.webp`)} ${w}w`).join(', ');
-  const fallback = asset(`/images/devices/${folder}/${name}-light-${widths[0]}.webp`);
-  const loading = eager ? ' fetchpriority="high"' : ' loading="lazy"';
-  return `<figure class="device device--${kind}${className ? ` ${className}` : ''}">
-              <picture>
-                <source srcset="${set('dark')}" sizes="${deviceSizes[kind]}" media="(prefers-color-scheme: dark)" data-dark-source />
-                <img src="${fallback}" srcset="${set('light')}" sizes="${deviceSizes[kind]}" width="${width}" height="${height}"${loading} alt="${escapeHtml(alt)}" />
-              </picture>
-            </figure>`;
+  return widths.map((w) => `${asset(`/images/devices/${folder}/${name}-${w}.webp`)} ${w}w`).join(', ');
+}
+
+/**
+ * An image of the app, from public/images/devices/<lang>/. `name` is its manifest entry in
+ * content/devices.json; with `schemes`, it has a light and a dark variant that follows the
+ * visitor's appearance.
+ */
+function picture(lang, name, { alt = '', sizes, className = '', eager = false, schemes = false }) {
+  const key = schemes ? `${name}-light` : name;
+  const { width, height, widths } = devices[key] ?? devices[name] ?? devices[name.split('-')[0]];
+  const folder = mockupLanguage(lang);
+  const light = schemes ? `${name}-light` : name;
+  const loading = eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  const dark = schemes
+    ? `<source srcset="${sources(lang, `${name}-dark`, widths)}" sizes="${sizes}" media="(prefers-color-scheme: dark)" data-dark-source />`
+    : '';
+  return `<picture${className ? ` class="${className}"` : ''}>${dark}<img src="${asset(`/images/devices/${folder}/${light}-${widths[0]}.webp`)}" srcset="${sources(lang, light, widths)}" sizes="${sizes}" width="${width}" height="${height}"${loading} alt="${escapeHtml(alt)}" /></picture>`;
+}
+
+const screens = ['player', 'activity', 'inbox'];
+/** The hero: an iPhone in front of a MacBook, both showing the same screen, changing together. */
+function heroScene(lang, t) {
+  const { screen } = devices.mac;
+  const windows = screens
+    .map((name, i) => picture(lang, `mirror-${name}`, { sizes: '(min-width: 1180px) 260px, 22vw', className: `scene__frame scene__frame--${i + 1}`, eager: i === 0 }))
+    .join('');
+  const phones = screens
+    .map((name, i) => picture(lang, `phone-${name}`, { sizes: '(min-width: 1180px) 230px, 20vw', className: `scene__frame scene__frame--${i + 1}`, eager: i === 0 }))
+    .join('');
+  return `<div class="scene" role="img" aria-label="${escapeHtml(t.hero.macAlt)}">
+            <div class="scene__mac">
+              ${picture(lang, 'mac', { sizes: '(min-width: 1180px) 860px, 76vw', eager: true })}
+              <div class="scene__screen" style="left: ${screen.left}%; top: ${screen.top}%; width: ${screen.width}%; height: ${screen.height}%">
+                <div class="scene__window">${windows}</div>
+                <span class="scene__live"><i></i>${t.hero.live}</span>
+              </div>
+            </div>
+            <div class="scene__phone">${phones}</div>
+          </div>`;
 }
 
 const icons = {
@@ -88,7 +110,6 @@ export function renderHome(lang, t) {
   const content = `
       <!-- Hero -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__glow" aria-hidden="true"></div>
         <div class="hero__inner container">
           <div class="hero__copy">
             <p class="hero__eyebrow intro">
@@ -107,8 +128,8 @@ export function renderHome(lang, t) {
             }
           </div>
 
-          <div class="hero__stage">
-            ${device(lang, 'mac', 'mac-desktop', { alt: t.hero.macAlt, className: 'hero__mac', eager: true })}
+          <div class="hero__stage intro">
+            ${heroScene(lang, t)}
           </div>
         </div>
       </section>

@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'PeekGlass para Mac',
-    title: 'Tu iPhone.<br /><span class="hero__title-glow">En tu Mac.</span>',
-    lede: 'Conecta tu iPhone o iPad y su pantalla y su sonido aparecerán en tu Mac, en un marco idéntico al del dispositivo real. Preséntalo, grábalo o haz una captura de pantalla que da gusto compartir.',
+    title: 'Tu iPhone.<br /><span class="hero__title-glow">Duplicado en tu Mac.</span>',
+    lede: 'Conecta tu iPhone o iPad con un cable y su pantalla y su sonido aparecen en directo en tu Mac, en una ventana con la forma exacta del dispositivo. Preséntalo, grábalo o haz una captura que merezca la pena compartir.',
     secondary: 'Mira cómo funciona',
     meta: 'Gratis · Sin cuenta · Nada que instalar en el iPhone',
-    macAlt: 'Un MacBook con PeekGlass: un iPhone 17 Pro con marco de titanio en su propia ventana, junto a los ajustes de Aspecto.',
+    macAlt: 'Un iPhone 17 Pro delante de un MacBook. El Mac muestra la misma pantalla en una ventana de PeekGlass con la forma del iPhone.',
+    live: 'Duplicando en directo',
+    menus: ['Archivo', 'Edición', 'Visualización', 'Ventana', 'Ayuda'],
   },
 
   glance: {

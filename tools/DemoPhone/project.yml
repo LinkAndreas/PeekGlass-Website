@@ -1,0 +1,21 @@
+name: DemoPhone
+options:
+  developmentLanguage: en
+  bundleIdPrefix: de.linkandreas.peekglass.site
+  deploymentTarget:
+    iOS: "27.0"
+targets:
+  DemoPhone:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_NAME: DemoPhone
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: 6.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIRequiresFullScreen: YES

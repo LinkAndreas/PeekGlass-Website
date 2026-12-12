@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'Mac용 PeekGlass',
-    title: '내 iPhone,<br /><span class="hero__title-glow">이제 Mac에서.</span>',
-    lede: 'iPhone 또는 iPad를 연결하면 화면과 사운드가 Mac에 나타나요. 실제 기기와 똑같아 보이는 프레임에 담겨서요. 프레젠테이션하고, 녹화하고, 공유하고 싶은 스크린샷을 찍어 보세요.',
+    title: '당신의 iPhone,<br /><span class="hero__title-glow">Mac에 그대로 미러링.</span>',
+    lede: 'iPhone이나 iPad를 케이블로 연결하면 화면과 사운드가 Mac에 실시간으로 나타납니다. 기기와 똑같은 모양의 윈도우에서요. 발표하고, 녹화하고, 공유하고 싶은 스크린샷을 찍어 보세요.',
     secondary: '작동 방식 보기',
     meta: '무료 · 계정 불필요 · iPhone에 설치할 것 없음',
-    macAlt: 'PeekGlass가 실행 중인 MacBook: 티타늄 프레임에 담긴 iPhone 17 Pro가 별도의 윈도우에 표시되고, 그 옆에 모양 설정이 열려 있어요.',
+    macAlt: 'MacBook 앞에 놓인 iPhone 17 Pro. Mac에는 iPhone 모양의 PeekGlass 윈도우에 같은 화면이 표시되어 있습니다.',
+    live: '실시간 미러링 중',
+    menus: ['파일', '편집', '보기', '윈도우', '도움말'],
   },
 
   glance: {
