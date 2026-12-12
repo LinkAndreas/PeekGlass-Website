@@ -43,6 +43,27 @@
   --ink-3: #6e6e73;
   --hairline: rgb(0 0 0 / 0.08);
 
+  /* The hero and the stats strip under it (light): white, with a soft glow in the icon's pink. */
+  --hero-base: #ffffff;
+  --hero-glow: #fbdde6;
+  --hero-glow-2: #fef3f6;
+  --hero-end: #f5f5f7;
+  --hero-ink: #1d1d1f;
+  --hero-eyebrow: #3a3a3c;
+  --hero-lede: #6e6e73;
+  --hero-meta: rgb(0 0 0 / 0.56);
+  --hero-soon: rgb(0 0 0 / 0.44);
+  --hero-title: linear-gradient(90deg, #f0874f 0%, #e0456b 50%, #9a4dea 100%);
+  --hero-button: #1d1d1f;
+  --hero-button-ink: #ffffff;
+  --hero-outline: rgb(0 0 0 / 0.22);
+  --hero-outline-hover: rgb(0 0 0 / 0.45);
+  --hero-shadow: rgb(60 20 40 / 0.22);
+  --hero-nav: rgb(255 255 255 / 0.62);
+  --glance-end: #f5f5f7;
+  --glance-line: rgb(0 0 0 / 0.1);
+  --glance-ink-2: #6e6e73;
+
   /* Type */
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
   --font-rounded: ui-rounded, 'SF Pro Rounded', var(--font);
@@ -77,6 +98,26 @@
   --green: #30d158;
   --peach-deep: #ff9f86;
   --orange: #ff9f5a;
+
+  --hero-base: #000000;
+  --hero-glow: #3b1531;
+  --hero-glow-2: #170913;
+  --hero-end: var(--deep-4);
+  --hero-ink: #ffffff;
+  --hero-eyebrow: #d9d9de;
+  --hero-lede: #a1a1a6;
+  --hero-meta: rgb(255 255 255 / 0.62);
+  --hero-soon: rgb(255 255 255 / 0.45);
+  --hero-title: linear-gradient(90deg, #ffb38a 0%, #f0607f 50%, #b36bff 100%);
+  --hero-button: #ffffff;
+  --hero-button-ink: #1d1d1f;
+  --hero-outline: #5b5b60;
+  --hero-outline-hover: #8e8e93;
+  --hero-shadow: rgb(10 3 6 / 0.55);
+  --hero-nav: rgb(5 10 36 / 0.55);
+  --glance-end: var(--deep-1);
+  --glance-line: rgb(255 255 255 / 0.12);
+  --glance-ink-2: rgb(255 255 255 / 0.66);
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -97,6 +138,25 @@
     --green: #30d158;
     --peach-deep: #ff9f86;
     --orange: #ff9f5a;
+    --hero-base: #000000;
+    --hero-glow: #3b1531;
+    --hero-glow-2: #170913;
+    --hero-end: var(--deep-4);
+    --hero-ink: #ffffff;
+    --hero-eyebrow: #d9d9de;
+    --hero-lede: #a1a1a6;
+    --hero-meta: rgb(255 255 255 / 0.62);
+    --hero-soon: rgb(255 255 255 / 0.45);
+    --hero-title: linear-gradient(90deg, #ffb38a 0%, #f0607f 50%, #b36bff 100%);
+    --hero-button: #ffffff;
+    --hero-button-ink: #1d1d1f;
+    --hero-outline: #5b5b60;
+    --hero-outline-hover: #8e8e93;
+    --hero-shadow: rgb(10 3 6 / 0.55);
+    --hero-nav: rgb(5 10 36 / 0.55);
+    --glance-end: var(--deep-1);
+    --glance-line: rgb(255 255 255 / 0.12);
+    --glance-ink-2: rgb(255 255 255 / 0.66);
   }
 }
 
@@ -212,9 +272,9 @@ button {
   inset: 0 0 auto;
   z-index: 50;
   height: 52px;
-  color: #fff;
-  /* Dark frost over the hero; matches the night sky at the very top */
-  background: rgb(5 10 36 / 0.55);
+  color: var(--hero-ink);
+  /* Frost over the hero, in its colors */
+  background: var(--hero-nav);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   transition: background-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease);
@@ -263,8 +323,8 @@ button {
 .nav__cta {
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: #fff;
-  color: #000;
+  background: var(--hero-button);
+  color: var(--hero-button-ink);
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
@@ -594,8 +654,8 @@ button {
 
 /* ---------- At a glance ---------- */
 .glance {
-  color: #fff;
-  background: linear-gradient(180deg, var(--deep-4), var(--deep-1));
+  color: var(--hero-ink);
+  background: linear-gradient(180deg, var(--hero-end), var(--glance-end));
   padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(2.5rem, 2rem + 2vw, 3.5rem);
 }
 .glance__list {
@@ -603,7 +663,7 @@ button {
   grid-template-columns: repeat(2, 1fr);
   gap: 2.25rem 1.5rem;
   padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px solid var(--glance-line);
 }
 .glance__list li {
   padding: 0;
@@ -621,7 +681,7 @@ button {
   max-width: 14em;
   font-size: 0.9375rem;
   line-height: 1.4;
-  color: rgb(255 255 255 / 0.66);
+  color: var(--glance-ink-2);
 }
 @media (min-width: 760px) {
   .glance__list {
@@ -1050,12 +1110,12 @@ button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #fff;
+  color: var(--hero-ink);
   padding-top: calc(52px + clamp(2.5rem, 1.5rem + 4vw, 5rem));
   /* Black, with a plum glow under the MacBook; ends in the stats strip's color, so the two read as one block. */
   background:
-    radial-gradient(70% 55% at 50% 78%, #3b1531 0%, #170913 46%, transparent 82%),
-    linear-gradient(180deg, #000 0%, #000 60%, var(--deep-4) 100%);
+    radial-gradient(70% 55% at 50% 78%, var(--hero-glow) 0%, var(--hero-glow-2) 46%, transparent 82%),
+    linear-gradient(180deg, var(--hero-base) 0%, var(--hero-base) 60%, var(--hero-end) 100%);
 }
 .hero__inner {
   position: relative;
@@ -1073,7 +1133,7 @@ button {
   gap: 0.85rem;
   font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
   font-weight: 600;
-  color: #d9d9de;
+  color: var(--hero-eyebrow);
 }
 .hero__icon {
   width: 52px;
@@ -1091,7 +1151,7 @@ button {
   text-wrap: balance;
 }
 .hero__title-glow {
-  background: linear-gradient(90deg, #ffb38a 0%, #f0607f 50%, #b36bff 100%);
+  background: var(--hero-title);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1101,7 +1161,7 @@ button {
   max-width: 34em;
   font-size: var(--fs-lede);
   line-height: 1.45;
-  color: #a1a1a6;
+  color: var(--hero-lede);
   text-wrap: pretty;
 }
 .hero__actions {
@@ -1118,12 +1178,12 @@ button {
 .hero__meta {
   margin-top: 0.75rem;
   font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.62);
+  color: var(--hero-meta);
 }
 .hero__soon {
   margin-top: 0.25rem;
   font-size: 0.8125rem;
-  color: rgb(255 255 255 / 0.45);
+  color: var(--hero-soon);
 }
 
 .hero__stage {

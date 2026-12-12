@@ -3,16 +3,21 @@
    from scripts/build-images.mjs.
 */
 
+/* The download button follows the hero's appearance: white on black, black on white. */
+.hero .download-button {
+  background: var(--hero-button);
+  color: var(--hero-button-ink);
+}
 /* The secondary action as an outlined pill beside the download button. */
 .hero__actions .link-arrow--light {
   display: inline-flex;
   align-items: center;
   min-height: 52px;
   padding: 0 1.5em;
-  border: 1px solid #5b5b60;
+  border: 1px solid var(--hero-outline);
   border-radius: 980px;
   opacity: 1;
-  color: #f5f5f7;
+  color: var(--hero-ink);
   transition: border-color 0.2s, background-color 0.2s;
 }
 .hero__actions .link-arrow--light::after {
@@ -21,8 +26,8 @@
 }
 .hero__actions .link-arrow--light:hover {
   text-decoration: none;
-  border-color: #8e8e93;
-  background: rgb(255 255 255 / 0.06);
+  border-color: var(--hero-outline-hover);
+  background: color-mix(in srgb, var(--hero-ink) 6%, transparent);
 }
 /* ---------- Hero scene: an iPhone in front of a MacBook mirroring it ---------- */
 .scene {
@@ -37,7 +42,7 @@
   position: relative;
   width: 78%;
   margin-inline: auto;
-  filter: drop-shadow(0 40px 60px rgb(10 3 6 / 0.55));
+  filter: drop-shadow(0 40px 60px var(--hero-shadow));
 }
 .scene__mac img {
   width: 100%;

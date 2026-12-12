@@ -45,7 +45,7 @@ function heroScene(lang, t) {
     .join('');
   return `<div class="scene" role="img" aria-label="${escapeHtml(t.hero.macAlt)}">
             <div class="scene__mac">
-              ${picture(lang, 'mac', { sizes: '(min-width: 1180px) 860px, 76vw', eager: true })}
+              ${picture(lang, 'mac', { sizes: '(min-width: 1180px) 860px, 76vw', schemes: true, eager: true })}
               <div class="scene__screen" style="left: ${screen.left}%; top: ${screen.top}%; width: ${screen.width}%; height: ${screen.height}%">
                 <div class="scene__window">${windows}</div>
                 <span class="scene__live"><i></i>${t.hero.live}</span>
