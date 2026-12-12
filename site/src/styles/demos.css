@@ -140,7 +140,11 @@
 }
 .scr--lock,
 .scr--home {
-  background: linear-gradient(165deg, #f9a77f 0%, #e8607c 42%, #9a3270 75%, #4b1f5c 100%);
+  /* A calm iOS-style wallpaper: deep blue easing into soft lilac and peach. */
+  background:
+    radial-gradient(120% 60% at 15% 0%, rgb(86 120 196 / 0.9), transparent 65%),
+    radial-gradient(90% 55% at 90% 100%, rgb(246 190 170 / 0.75), transparent 70%),
+    linear-gradient(170deg, #26336b 0%, #4b4f94 40%, #9a86c0 72%, #e6b8b4 100%);
 }
 .scr--home {
   scale: 1.08;
@@ -248,24 +252,126 @@
   gap: 4.5cqw 3.5cqw;
   justify-items: center;
   align-items: start;
-  padding: 15cqw 6cqw 0;
+  padding: 16cqw 6cqw 0;
 }
 .icon {
   display: grid;
   place-items: center;
   width: 15.5cqw;
   height: 15.5cqw;
-  border-radius: 3.8cqw;
-  background: linear-gradient(160deg, var(--from), var(--to));
-  box-shadow: 0 0.8cqw 2cqw rgb(0 0 0 / 0.18);
+  /* iOS's squircle corner, with a soft top light on the colour tile. */
+  border-radius: 23%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 55%), var(--tile);
+  box-shadow: inset 0 0 0 0.15cqw rgb(255 255 255 / 0.12), 0 0.6cqw 1.8cqw rgb(16 18 48 / 0.22);
 }
-.icon .glyph {
-  width: 58%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
+.icon .glyph--solid {
+  width: 62%;
+  fill: #fff;
+  filter: drop-shadow(0 0.2cqw 0.3cqw rgb(0 0 0 / 0.12));
+}
+.scr__bars {
+  position: absolute;
+  top: 4.6cqw;
+  right: 8cqw;
+  width: 16cqw;
+  fill: currentColor;
+}
+/* Widgets, each two icons wide, with the iOS widget corner. */
+.widget {
+  position: relative;
+  grid-column: span 2;
+  width: 38.4cqw;
+  height: 38.4cqw;
+  margin-bottom: 2.5cqw;
+  border-radius: 8.5cqw;
+  box-shadow: 0 1cqw 3cqw rgb(16 18 48 / 0.22);
+  overflow: hidden;
+}
+.widget--clock {
+  background: #1c1c1e;
+}
+.widget--clock svg {
+  position: absolute;
+  inset: 2.6cqw;
+  width: calc(100% - 5.2cqw);
+  height: calc(100% - 5.2cqw);
   stroke-linecap: round;
-  stroke-linejoin: round;
+}
+.clock__face {
+  fill: #fff;
+}
+.clock__numbers text {
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: #1c1c1e;
+}
+.clock__hour,
+.clock__minute {
+  stroke: #1c1c1e;
+}
+.clock__hour {
+  stroke-width: 4.6;
+}
+.clock__minute {
+  stroke-width: 3.2;
+}
+.clock__hub {
+  fill: #1c1c1e;
+}
+.clock__second {
+  stroke: #ff9500;
+  stroke-width: 1.3;
+}
+.clock__pin {
+  fill: #ff9500;
+}
+.widget--weather {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4.5cqw 5cqw;
+  background: linear-gradient(180deg, #3d8ce6 0%, #6fb1f2 100%);
+}
+.weather__temp {
+  font-size: 12cqw;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.weather__sun {
+  width: 5.6cqw;
+  margin-top: auto;
+  fill: #ffd84d;
+  stroke: #ffd84d;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.weather__range {
+  margin-top: 1.2cqw;
+  font-size: 3cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* The Search pill above the dock. */
+.home__search {
+  position: absolute;
+  left: 50%;
+  bottom: 29.5cqw;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 19cqw;
+  height: 7.2cqw;
+  border-radius: 4cqw;
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(4cqw) saturate(160%);
+  backdrop-filter: blur(4cqw) saturate(160%);
+}
+.home__search svg {
+  width: 3.6cqw;
+  color: #fff;
 }
 .app {
   all: unset;
@@ -280,6 +386,7 @@
   font-size: 2.9cqw;
   font-weight: 500;
   color: #fff;
+  text-shadow: 0 0.2cqw 0.8cqw rgb(0 0 0 / 0.25);
   white-space: nowrap;
 }
 button.app:active .icon {
@@ -299,24 +406,26 @@ button.app:focus-visible .icon {
   0%,
   60%,
   100% {
-    box-shadow: 0 0.8cqw 2cqw rgb(0 0 0 / 0.18), 0 0 0 0 rgb(255 255 255 / 0.7);
+    box-shadow: inset 0 0 0 0.15cqw rgb(255 255 255 / 0.12), 0 0.6cqw 1.8cqw rgb(16 18 48 / 0.22), 0 0 0 0 rgb(255 255 255 / 0.5);
   }
   30% {
-    box-shadow: 0 0.8cqw 2cqw rgb(0 0 0 / 0.18), 0 0 0 2.6cqw rgb(255 255 255 / 0);
+    box-shadow: inset 0 0 0 0.15cqw rgb(255 255 255 / 0.12), 0 0.6cqw 1.8cqw rgb(16 18 48 / 0.22), 0 0 0 2.6cqw rgb(255 255 255 / 0);
   }
 }
 .home__dock {
   position: absolute;
-  left: 4cqw;
-  right: 4cqw;
-  bottom: 4cqw;
+  left: 3.5cqw;
+  right: 3.5cqw;
+  bottom: 3.5cqw;
   display: flex;
   justify-content: space-around;
   align-items: center;
   height: 22cqw;
-  border-radius: 9cqw;
+  border-radius: 10cqw;
   background: rgb(255 255 255 / 0.2);
-  box-shadow: inset 0 0 0 0.3cqw rgb(255 255 255 / 0.2);
+  -webkit-backdrop-filter: blur(6cqw) saturate(170%);
+  backdrop-filter: blur(6cqw) saturate(170%);
+  box-shadow: inset 0 0.15cqw 0 rgb(255 255 255 / 0.25);
 }
 
 /* Home indicator, and the way back from an app */
