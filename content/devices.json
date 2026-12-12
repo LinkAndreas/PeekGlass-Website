@@ -1,12 +1,4 @@
 {
-  "settings": {
-    "width": 1384,
-    "height": 1708,
-    "widths": [
-      520,
-      1040
-    ]
-  },
   "mac": {
     "width": 2991,
     "height": 1824,
@@ -14,6 +6,47 @@
       900,
       1600,
       2200
+    ],
+    "screen": {
+      "left": 9.76,
+      "top": 4.44,
+      "width": 80.51,
+      "height": 82.57
+    }
+  },
+  "mirror-player": {
+    "width": 936,
+    "height": 1848,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "mirror-activity": {
+    "width": 936,
+    "height": 1848,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "mirror-inbox": {
+    "width": 936,
+    "height": 1848,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "phone": {
+    "width": 1318,
+    "height": 2716,
+    "widths": [
+      360,
+      720
     ]
   }
 }

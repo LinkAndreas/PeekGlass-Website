@@ -8,3 +8,7 @@ public/sitemap.xml
 public/robots.txt
 .env
 store-screenshots/
+
+# The demo app behind the site's screenshots (tools/DemoPhone): generated project and build output
+tools/DemoPhone/*.xcodeproj
+tools/DemoPhone/build/

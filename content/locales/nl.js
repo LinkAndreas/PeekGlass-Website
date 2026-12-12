@@ -40,11 +40,13 @@ export default {
 
   hero: {
     eyebrow: 'PeekGlass voor Mac',
-    title: 'Je iPhone.<br /><span class="hero__title-glow">Op je Mac.</span>',
-    lede: 'Sluit je iPhone of iPad aan en het scherm en geluid verschijnen op je Mac – in een kader dat er precies zo uitziet als het echte apparaat. Presenteer het, neem het op of maak een schermafbeelding die het delen waard is.',
+    title: 'Je iPhone.<br /><span class="hero__title-glow">Gespiegeld op je Mac.</span>',
+    lede: 'Sluit je iPhone of iPad aan met een kabel, en het scherm en geluid verschijnen live op je Mac — in een venster met precies de vorm van het apparaat. Presenteer het, neem het op of maak een schermafbeelding die het delen waard is.',
     secondary: 'Bekijk hoe het werkt',
     meta: 'Gratis · Geen account · Niets te installeren op je iPhone',
-    macAlt: 'Een MacBook met PeekGlass: een iPhone 17 Pro in een titanium kader in een eigen venster, naast de instellingen voor Weergave.',
+    macAlt: 'Een iPhone 17 Pro voor een MacBook. De Mac toont hetzelfde scherm in een PeekGlass-venster met de vorm van de iPhone.',
+    live: 'Live gespiegeld',
+    menus: ['Archief', 'Wijzig', 'Weergave', 'Venster', 'Help'],
   },
 
   glance: {

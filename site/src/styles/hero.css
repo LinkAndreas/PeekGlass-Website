@@ -1,0 +1,119 @@
+/*
+   The hero's MacBook and iPhone (main.css has the rest of the hero). Mock-ups and window captures
+   from scripts/build-images.mjs.
+*/
+
+/* The secondary action as an outlined pill beside the download button. */
+.hero__actions .link-arrow--light {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.5em;
+  border: 1px solid #5b5b60;
+  border-radius: 980px;
+  opacity: 1;
+  color: #f5f5f7;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.hero__actions .link-arrow--light::after {
+  margin-left: 0.3em;
+  content: '›';
+}
+.hero__actions .link-arrow--light:hover {
+  text-decoration: none;
+  border-color: #8e8e93;
+  background: rgb(255 255 255 / 0.06);
+}
+/* ---------- Hero scene: an iPhone in front of a MacBook mirroring it ---------- */
+.scene {
+  --scene-w: min(1100px, 100%);
+  position: relative;
+  width: var(--scene-w);
+  margin-inline: auto;
+  /* Room for the iPhone, which stands lower than the MacBook. */
+  padding-bottom: 6%;
+}
+.scene__mac {
+  position: relative;
+  width: 78%;
+  margin-inline: auto;
+  filter: drop-shadow(0 40px 60px rgb(10 3 6 / 0.55));
+}
+.scene__mac img {
+  width: 100%;
+  height: auto;
+}
+.scene__screen {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.scene__window {
+  position: relative;
+  height: 80%;
+  aspect-ratio: 936 / 1850;
+  margin-top: 4%;
+  filter: drop-shadow(0 1.2vw 1.6vw rgb(0 0 0 / 0.35));
+}
+.scene__window img,
+.scene__phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene__live {
+  position: absolute;
+  top: 9%;
+  left: calc(50% + 15%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.4em 0.85em;
+  border-radius: 999px;
+  font-size: clamp(0.5rem, 0.3rem + 0.7vw, 0.8125rem);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  background: rgb(30 10 22 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(14px);
+}
+.scene__live i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #34c759;
+  animation: live 1.6s infinite;
+}
+@keyframes live {
+  0% { box-shadow: 0 0 0 0 rgb(52 199 89 / 0.6); }
+  70%, 100% { box-shadow: 0 0 0 0.6em rgb(52 199 89 / 0); }
+}
+.scene__phone {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 0;
+  width: 20%;
+  aspect-ratio: 1350 / 2760;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
+}
+
+/* The iPhone and the window change screens at the same moment. */
+.scene__frame {
+  opacity: 0;
+  animation: scene-cycle 12s infinite;
+}
+.scene__frame--2 { animation-delay: 4s; }
+.scene__frame--3 { animation-delay: 8s; }
+@keyframes scene-cycle {
+  0% { opacity: 0; }
+  3%, 33% { opacity: 1; }
+  36%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene__frame { animation: none; }
+  .scene__frame--1 { opacity: 1; }
+}
+
