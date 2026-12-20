@@ -64,10 +64,15 @@ export function menuBar(lang, t, scheme, width, height) {
  * keep their real proportions to each other. `top` reserves space above them (e.g. for a headline);
  * `overlay` is extra SVG drawn over the wallpaper.
  */
-export async function desktop(lang, scheme, width, height, { settings = 'settings-appearance', mirror: mirrorName = 'mirror-inbox', top = 0, fill = 0.84, overlay = '' } = {}) {
-  const background = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${wallpaper(scheme, width, height)}${overlay}</svg>`,
-  );
+export async function desktop(lang, scheme, width, height, { settings = 'settings-appearance', mirror: mirrorName = 'mirror-inbox', top = 0, fill = 0.84, overlay = '', backdrop } = {}) {
+  // `backdrop`, an image, replaces the wallpaper; the overlay is drawn over either.
+  const background = backdrop
+    ? await sharp(backdrop)
+        .resize(width, height, { fit: 'cover' })
+        .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${overlay}</svg>`) }])
+        .png()
+        .toBuffer()
+    : Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${wallpaper(scheme, width, height)}${overlay}</svg>`);
   const area = height - top;
   const mirrorFile = screenshot(lang, mirrorName);
   const settingsFile = screenshot(lang, `${settings}-${scheme}`);

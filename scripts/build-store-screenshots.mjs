@@ -5,7 +5,11 @@
 // in App Store Connect.
 //
 //   npm run store
+//   ART=<folder> npm run store     on artwork instead of scene.mjs's wallpapers: 1-mirror, 2-finishes,
+//                                  3-captures and 4-models (.png, .jpeg or .webp) in that folder, 16:10
+//                                  and without text (made with Nano Banana in Gemini)
 
+import { existsSync } from 'node:fs';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +22,7 @@ const out = path.join(root, 'store-screenshots');
 const [width, height] = [2880, 1800];
 const top = 330;
 
-const plain = (html) => html.replace(/<br[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const plain = (html) => html.replace(/<br[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/([、。，]) /g, '$1').trim();
 const escape = (s) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;');
 const font = "-apple-system, 'SF Pro Display', 'Hiragino Sans', 'PingFang SC', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial";
 
@@ -31,8 +35,17 @@ function headline(text, scheme) {
   return `<text x="${width / 2}" y="250" text-anchor="middle" font-family="${font}" font-weight="700" font-size="${size}" letter-spacing="-2" fill="${color}">${escape(text)}</text>`;
 }
 
-const canvas = (scheme, text) =>
-  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${wallpaper(scheme, width, height)}${headline(text, scheme)}</svg>`);
+/** The artwork for one screenshot from ART, if there is any. */
+const art = (name) =>
+  process.env.ART && ['png', 'jpeg', 'jpg', 'webp'].map((ext) => path.join(process.env.ART, `${name}.${ext}`)).find(existsSync);
+
+/** The background (artwork or wallpaper) with the headline. */
+async function canvas(name, scheme, text) {
+  const backdrop = art(name);
+  if (!backdrop) return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${wallpaper(scheme, width, height)}${headline(text, scheme)}</svg>`);
+  const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${headline(text, scheme)}</svg>`);
+  return sharp(backdrop).resize(width, height, { fit: 'cover' }).composite([{ input: overlay }]).png().toBuffer();
+}
 
 /** An image scaled to a height, with its width. */
 async function scaled(file, h) {
@@ -76,7 +89,7 @@ async function mirroring(lang, text) {
   const shadow = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${phone.info.width + 240}" height="${phone.info.height + 240}"><defs><filter id="s"><feGaussianBlur stdDeviation="34"/></filter></defs><rect x="120" y="160" width="${phone.info.width}" height="${phone.info.height}" rx="${phone.info.width * 0.18}" fill="rgba(0,0,0,0.6)" filter="url(#s)"/></svg>`,
   );
-  return sharp(canvas('dark', text))
+  return sharp(await canvas('1-mirror', 'dark', text))
     .composite([
       { input: mac.data, left: macLeft, top: scene.top },
       { input: window.data, left: Math.round(screen.left + (screen.width - window.width) / 2), top: Math.round(screen.top + screen.height * 0.12) },
@@ -91,7 +104,7 @@ async function mirroring(lang, text) {
 async function finishes(lang, text) {
   const area = height - top;
   const images = await Promise.all(['dark', 'titanium', 'orange', 'blue', 'lavender'].map((f) => scaled(screenshot(lang, `finish-${f}`), area * 0.66)));
-  return row(canvas('light', text), images, 60, height - Math.round(area * 0.16));
+  return row(await canvas('2-finishes', 'light', text), images, 60, height - Math.round(area * 0.16));
 }
 
 /** The iPad and the iPhone windows at the devices' real relative size (249.7 mm and 149.6 mm tall). */
@@ -99,7 +112,7 @@ async function models(lang, text) {
   const area = height - top;
   const ipad = await scaled(screenshot(lang, 'ipad'), area * 0.9);
   const iphone = await scaled(screenshot(lang, 'mirror-inbox'), area * 0.9 * (149.6 / 249.7));
-  return row(canvas('dark', text), [iphone, ipad], 140, height - Math.round(area * 0.05));
+  return row(await canvas('4-models', 'dark', text), [iphone, ipad], 140, height - Math.round(area * 0.05));
 }
 
 for (const { code } of site.languages) {
@@ -107,8 +120,8 @@ for (const { code } of site.languages) {
   const shots = [
     ['1-mirror', () => mirroring(code, plain(t.hero.title))],
     ['2-finishes', () => finishes(code, plain(t.frames.title))],
-    ['3-captures', () => desktop(code, 'light', width, height, { settings: 'settings-captures', top, fill: 0.92, overlay: headline(plain(t.captures.title), 'light') })],
-    ['4-models', () => models(code, plain(t.models.title))],
+    ['3-captures', () => desktop(code, 'light', width, height, { settings: 'settings-captures', top, fill: 0.92, overlay: headline(plain(t.captures.title), 'light'), backdrop: art('3-captures') })],
+    ['4-models', () => models(code, plain(t.how.title))],
   ];
   await mkdir(path.join(out, code), { recursive: true });
   for (const [name, make] of shots) {
