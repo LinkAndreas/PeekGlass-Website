@@ -1102,6 +1102,7 @@ button.app:focus-visible .icon {
 .shot {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   width: 100%;
   max-width: 560px;
@@ -1174,6 +1175,14 @@ button.app:focus-visible .icon {
   white-space: nowrap;
   color: var(--ink-2);
   transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+/* Four device names side by side still fit the smallest phones. */
+@media (max-width: 359px) {
+  .seg span {
+    padding-inline: 0.125rem;
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
 }
 .seg input:checked + span {
   color: var(--ink);
@@ -1253,6 +1262,9 @@ button.app:focus-visible .icon {
   overflow: hidden;
   width: 300px;
   height: 400px;
+  /* The script sizes the canvas to 86% of the stage at most; until it runs, stay inside a
+     narrow screen too, or the page can be panned sideways while it loads. */
+  max-width: 86%;
   background: var(--canvas, linear-gradient(135deg, #ffc870, #f2762c, #e5506f));
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.16), 0 14px 30px -18px rgb(0 0 0 / 0.4);
   transition: width 0.55s var(--ease), height 0.55s var(--ease);

@@ -482,6 +482,16 @@ button {
   word-break: auto-phrase;
 }
 
+/* Long German or Dutch words and unbroken Japanese phrases would otherwise push a heading past
+   a narrow screen: hyphenate where the language allows, and break as a last resort. */
+h1,
+h2,
+h3,
+.glance__list span {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 /* ---------- Shared type ---------- */
 .eyebrow {
   display: block;
@@ -661,7 +671,7 @@ button {
 }
 .glance__list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.25rem 1.5rem;
   padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   border-top: 1px solid var(--glance-line);
@@ -686,7 +696,7 @@ button {
 }
 @media (min-width: 760px) {
   .glance__list {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -695,12 +705,14 @@ button {
    ========================================================================== */
 .split {
   display: grid;
+  /* minmax(0, …): a column never grows past the screen to fit its longest word. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(3rem, 2rem + 4vw, 6rem);
   align-items: center;
 }
 @media (min-width: 960px) {
   .split {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .split--reverse .split__copy {
     order: 2;
@@ -967,6 +979,7 @@ button {
 }
 .legal__layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
 }
 @media (min-width: 1000px) {
@@ -1009,6 +1022,8 @@ button {
   text-decoration: underline;
 }
 .legal__body {
+  /* Long addresses and URLs wrap on a phone instead of widening the page. */
+  overflow-wrap: break-word;
   font-size: 1.0625rem;
   line-height: 1.65;
   text-wrap: pretty;
