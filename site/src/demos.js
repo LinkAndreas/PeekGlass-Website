@@ -17,6 +17,10 @@ const onceVisible = (el, callback, threshold = 0.35) => {
 /* ---------- Live demo: connect, unlock, mirror ---------- */
 function setupDemo(demo) {
   const steps = [...demo.querySelectorAll('[data-go]')];
+  // The demo phone's apps, in order (DemoPhone's screens; scripts/templates/demos.js).
+  const apps = [...demo.querySelectorAll('.demo__hand .scr--app')].map((screen) =>
+    [...screen.classList].find((c) => c.startsWith('scr--') && c !== 'scr--app').slice('scr--'.length),
+  );
   const durations = { connect: 3400, unlock: 3000 };
   let run = 0; // Bumped on every manual choice, so a running autoplay stops.
 
@@ -53,7 +57,7 @@ function setupDemo(demo) {
         demo.classList.add('is-unlocked');
         await wait(durations.unlock - 1500);
       } else {
-        show('home');
+        show(apps[0]);
         demo.classList.remove('is-playing');
         await wait(900);
         if (token !== run) return;
@@ -78,27 +82,25 @@ function setupDemo(demo) {
         demo.dataset.cable = 'in';
         demo.classList.toggle('is-unlocked', button.dataset.go === 'unlock');
         demo.classList.toggle('is-inviting', button.dataset.go === 'mirror');
-        show({ connect: 'lock', unlock: 'lock', mirror: 'home' }[button.dataset.go]);
+        show({ connect: 'lock', unlock: 'lock', mirror: apps[0] }[button.dataset.go]);
         return;
       }
       start(button.dataset.go);
     }),
   );
 
-  // Apps on the iPhone in the visitor's hand open in both places at once.
-  demo.querySelectorAll('.demo__hand [data-app]').forEach((app) =>
-    app.addEventListener('click', () => {
-      if (demo.dataset.step !== 'mirror') start('mirror');
+  // A tap on the iPhone in the visitor's hand opens its next app, in both places at once.
+  demo.querySelectorAll('.demo__hand [data-next]').forEach((next) =>
+    next.addEventListener('click', () => {
       demo.classList.add('has-tapped');
-      show(app.dataset.app);
-      demo.querySelector(`.demo__hand .scr--${app.dataset.app} [data-home]`)?.focus({ preventScroll: true });
-    }),
-  );
-  demo.querySelectorAll('.demo__hand [data-home]').forEach((home) =>
-    home.addEventListener('click', () => {
-      const from = demo.dataset.screen;
-      show('home');
-      demo.querySelector(`.demo__hand [data-app="${from}"]`)?.focus({ preventScroll: true });
+      // Mid-story, a tap skips to the mirroring, which opens the first app.
+      if (demo.dataset.step !== 'mirror') {
+        start('mirror');
+        return;
+      }
+      const app = apps[(apps.indexOf(demo.dataset.screen) + 1) % apps.length];
+      show(app);
+      demo.querySelector(`.demo__hand .scr--${app} [data-next]`)?.focus({ preventScroll: true });
     }),
   );
   // Only the visible screen's buttons are reachable by keyboard.

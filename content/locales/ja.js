@@ -144,9 +144,8 @@ export default {
 
   demo: {
     label: 'インタラクティブなデモ：ケーブルでMacにつないだiPhoneの画面が、PeekGlassのウインドウに表示されます',
-    hint: '試してみましょう：iPhoneのAppをタップしてください。',
-    homeScreen: 'ホーム画面に戻る',
-    apps: ['ギャラリー', 'ミュージック', 'グラフ', 'ゲーム'],
+    hint: '試してみましょう：iPhoneをタップすると、次のAppが開きます。',
+    nextApp: '次のAppを開く',
   },
 
   studio: {
