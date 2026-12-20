@@ -144,9 +144,8 @@ export default {
 
   demo: {
     label: 'Interactieve demo: een iPhone met een kabel aangesloten op een Mac, met het scherm in een PeekGlass-venster',
-    hint: 'Nu jij: tik op een app op de iPhone.',
-    homeScreen: 'Terug naar het beginscherm',
-    apps: ['Galerij', 'Muziek', 'Grafieken', 'Spel'],
+    hint: 'Nu jij: tik op de iPhone om de volgende app te openen.',
+    nextApp: 'Volgende app openen',
   },
 
   studio: {

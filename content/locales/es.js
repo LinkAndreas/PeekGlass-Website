@@ -144,9 +144,8 @@ export default {
 
   demo: {
     label: 'Demo interactiva: un iPhone conectado a un Mac con un cable, con su pantalla en una ventana de PeekGlass',
-    hint: 'Te toca: toca una app en el iPhone.',
-    homeScreen: 'Volver a la pantalla de inicio',
-    apps: ['Galería', 'Música', 'Gráficos', 'Juego'],
+    hint: 'Te toca: toca el iPhone para abrir la siguiente app.',
+    nextApp: 'Abrir la siguiente app',
   },
 
   studio: {
