@@ -144,9 +144,8 @@ export default {
 
   demo: {
     label: '互动演示：用线缆连接到 Mac 的 iPhone，其屏幕显示在 PeekGlass 窗口中',
-    hint: '轮到你了：在 iPhone 上轻点一个 App。',
-    homeScreen: '返回主屏幕',
-    apps: ['图库', '音乐', '图表', '游戏'],
+    hint: '轮到你了：轻点 iPhone，打开下一个 App。',
+    nextApp: '打开下一个 App',
   },
 
   studio: {

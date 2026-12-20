@@ -61,6 +61,10 @@ async function windowSizes(name, out, widths) {
 for (const screen of ['player', 'activity', 'inbox']) await windowSizes(`mirror-${screen}`, null, [320, 640, 960]);
 console.log('windows: mirrors');
 
+// DemoPhone's screens on their own, for the live demo's iPhone, which draws its own frame.
+for (const screen of ['player', 'activity', 'inbox']) await windowSizes(`phone-${screen}`, `screen-${screen}`, [300, 600]);
+console.log('screens: demo iPhone');
+
 // Apple's official bezels, from Apple Design Resources (developer.apple.com/design/resources). They
 // are licensed for mock-ups only and must not be extracted or redistributed on their own, so the
 // bare bezels are never copied into this repository; only finished, flattened mock-ups are.

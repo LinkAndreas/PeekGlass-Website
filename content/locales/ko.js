@@ -144,9 +144,8 @@ export default {
 
   demo: {
     label: '인터랙티브 데모: 케이블로 Mac에 연결한 iPhone의 화면이 PeekGlass 윈도우에 나타나요',
-    hint: '직접 해 보세요: iPhone에서 앱을 탭하세요.',
-    homeScreen: '홈 화면으로 돌아가기',
-    apps: ['갤러리', '음악', '차트', '게임'],
+    hint: '직접 해 보세요: iPhone을 탭하면 다음 앱이 열립니다.',
+    nextApp: '다음 앱 열기',
   },
 
   studio: {
