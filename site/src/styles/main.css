@@ -658,7 +658,9 @@ button {
   background: linear-gradient(180deg, var(--hero-end), var(--glance-end));
   padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(2.5rem, 2rem + 2vw, 3.5rem);
 }
-.glance__list {
+/* Two classes: the list reset (`ul[role='list'] { padding: 0 }`) is more specific than one,
+   and would take away the room between the line and the numbers. */
+.glance .glance__list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2.25rem 1.5rem;
@@ -684,7 +686,7 @@ button {
   color: var(--glance-ink-2);
 }
 @media (min-width: 760px) {
-  .glance__list {
+  .glance .glance__list {
     grid-template-columns: repeat(4, 1fr);
   }
 }
