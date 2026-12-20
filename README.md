@@ -94,7 +94,7 @@ with [Caddy](https://caddyserver.com) on port 32776 (compression, caching and se
 `docker/Caddyfile`), on the Hostinger VPS behind the Cloudflare Tunnel. The container publishes no ports; it joins
 the shared Docker network `web`, where the `cloudflared` container reaches it at `http://peekglass-website:32776`.
 
-Every merge into `main` (each release) runs `.github/workflows/deploy.yml`: GitHub builds the image and pushes it
+Every merge into `main` (each release) runs `.github/workflows/deploy-vps.yml`: GitHub builds the image and pushes it
 to `ghcr.io/linkandreas/peekglass-website`, tagged with the commit SHA. The VPS then only receives `compose.yaml` in
 `~/peekglass-website`, pulls that image and restarts the container. It can also be started by hand under
 **Actions › Deploy to Hostinger VPS › Run workflow**.

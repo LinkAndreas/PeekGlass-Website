@@ -29,10 +29,21 @@ xcodebuild build -project $here/DemoPhone.xcodeproj -scheme DemoPhone -destinati
   -derivedDataPath $here/build -quiet
 app=$here/build/Build/Products/Debug-iphonesimulator/DemoPhone.app
 
+# 9:41 on Tuesday 9 January (local time), as in Apple's own screenshots; the iPad shows the date too.
+applet=$(python3 -c 'import datetime as d; print(d.datetime(2029, 1, 9, 9, 41).astimezone().astimezone(d.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))')
+
 for target in $@; do
   sim=${target%%=*}
   kind=${target##*=}
-  xcrun simctl status_bar $sim override --time 9:41 --batteryState charged --batteryLevel 100 \
+  # Apple's status bar: 9:41 and a full battery that isn't charging. The clock follows the system
+  # region, so the simulator runs in US English (with a 12-hour clock: "9:41", not "09:41"); the app
+  # gets each language from its launch arguments.
+  if [[ $(xcrun simctl spawn $sim defaults read -g AppleLocale 2>/dev/null) != en_US ]]; then
+    xcrun simctl spawn $sim defaults write -g AppleLocale en_US
+    xcrun simctl spawn $sim defaults write -g AppleLanguages -array en
+    xcrun simctl shutdown $sim && xcrun simctl boot $sim && xcrun simctl bootstatus $sim -b >/dev/null
+  fi
+  xcrun simctl status_bar $sim override --time $applet --batteryState discharging --batteryLevel 100 \
     --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
   xcrun simctl install $sim $app
   for lang in ${(k)site}; do

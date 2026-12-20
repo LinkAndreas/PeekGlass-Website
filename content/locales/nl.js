@@ -209,4 +209,15 @@ export default {
     imprintDescription: 'Juridische informatie (Impressum) van PeekGlass: gegevens van de aanbieder volgens § 5 DDG.',
     redirecting: 'Doorverwijzen…',
   },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: 'Beeld en geluid, live via een kabel, in een venster in de vorm van je apparaat. Presenteer het, neem het op, deel het.',
+    connect: 'Niets te installeren op je iPhone. Geen wifi, geen instellingen: alleen de kabel die je al hebt.',
+    captures: 'Druk op ⌘S of ⌘R: een schermafbeelding of opname met kader, op de achtergrond die je kiest, klaar voor presentaties, productpagina’s en posts.',
+    frames: 'Geen titelbalk, geen poespas. Je iPhone of iPad in zijn echte vorm en formaat, in acht afwerkingen.',
+    simpleTitle: 'Spiegelen, heel simpel.',
+    simple: 'Sluit je iPhone of iPad aan en daar is hij: niets in te stellen, en niets verlaat je Mac.',
+    meta: 'Gratis · Geen account · Geen advertenties',
+  },
 };

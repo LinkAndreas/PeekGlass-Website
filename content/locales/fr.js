@@ -210,4 +210,15 @@ export default {
     imprintDescription: 'Mentions légales (Impressum) de PeekGlass : informations sur le prestataire conformément au § 5 DDG.',
     redirecting: 'Redirection…',
   },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: 'L’écran et le son, en direct par un câble, dans une fenêtre à la forme de ton appareil. Présente-le, enregistre-le, partage-le.',
+    connect: 'Rien à installer sur ton iPhone. Pas de Wi-Fi, pas de réglages : juste le câble que tu as déjà.',
+    captures: 'Appuie sur ⌘S ou ⌘R : une capture d’écran ou un enregistrement encadré, sur l’arrière-plan de ton choix, prêt pour tes présentations, pages de boutique et publications.',
+    frames: 'Pas de barre de titre, rien de superflu. Ton iPhone ou ton iPad avec sa vraie forme et sa vraie taille, en huit finitions.',
+    simpleTitle: 'La recopie, tout simplement.',
+    simple: 'Branche ton iPhone ou ton iPad et le voilà : rien à configurer, et rien ne quitte ton Mac.',
+    meta: 'Gratuit · Sans compte · Sans publicité',
+  },
 };

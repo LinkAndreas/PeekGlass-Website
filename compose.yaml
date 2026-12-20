@@ -2,7 +2,7 @@ name: peekglass-website
 
 services:
   peekglass-website:
-    # Built by GitHub Actions (.github/workflows/deploy.yml); TAG is the commit SHA of the deploy.
+    # Built by GitHub Actions (.github/workflows/deploy-vps.yml); TAG is the commit SHA of the deploy.
     image: ghcr.io/linkandreas/peekglass-website:${TAG:-latest}
     container_name: peekglass-website
     # No published ports: the cloudflared container on the `web` network reaches it at

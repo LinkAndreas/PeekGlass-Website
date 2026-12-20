@@ -3,6 +3,7 @@
 //   npm run images                     icons, windows and social preview (keeps the MacBook and iPhone mock-ups)
 //   BEZELS=/Volumes npm run images     also the hero's MacBook and iPhone, with Apple's Bezel-MacBook-Neo and
 //                                      Bezel-iPhone-17 disk images mounted there
+//   PHONE_BEZEL=<png> npm run images   also the hero's iPhone, in that bezel
 //
 // Captures live in content/screenshots/<language>/, taken from the app in that language (its demo
 // mode, see README.md and scripts/capture/capture.sh), with DemoPhone's screens (tools/DemoPhone).
@@ -135,7 +136,9 @@ const screenBox = (area) => {
 };
 
 const bezel = (name) => process.env.BEZELS && path.join(process.env.BEZELS, bezels[name]);
-if (bezel('mac') && existsSync(bezel('mac')) && existsSync(bezel('phone'))) {
+// PHONE_BEZEL, a bezel PNG, rebuilds the iPhone alone (without the MacBook's disk image).
+const phoneBezel = process.env.PHONE_BEZEL || bezel('phone');
+if (bezel('mac') && existsSync(bezel('mac'))) {
   // The hero's MacBook: an empty desktop (sunset or dawn wallpaper) with PeekGlass's menu bar. The page lays
   // the device window over it, so the window can change with the iPhone in front.
   const macArea = await screenArea(bezel('mac'));
@@ -151,18 +154,23 @@ if (bezel('mac') && existsSync(bezel('mac')) && existsSync(bezel('phone'))) {
     }
   }
   manifest.mac = { width: macArea.bounds.width, height: macArea.bounds.height, widths, screen: screenBox(macArea) };
+  console.log(`mac: screen ${macArea.screenWidth}×${macArea.screenHeight}`);
+} else {
+  console.log('Bezels: the MacBook\'s bezel not found (BEZELS) — kept the existing MacBook mockups.');
+}
 
+if (phoneBezel && existsSync(phoneBezel)) {
   // The iPhone in front, showing the same screens as the window.
-  const phoneArea = await screenArea(bezel('phone'));
+  const phoneArea = await screenArea(phoneBezel);
   for (const lang of languages) {
     for (const screen of ['player', 'activity', 'inbox']) {
-      await writeSizes(await inBezel(bezel('phone'), phoneArea, capture(lang, `phone-${screen}`)), path.join(devicesOut, lang, `phone-${screen}`), [360, 720]);
+      await writeSizes(await inBezel(phoneBezel, phoneArea, capture(lang, `phone-${screen}`)), path.join(devicesOut, lang, `phone-${screen}`), [360, 720]);
     }
   }
   manifest.phone = { width: phoneArea.bounds.width, height: phoneArea.bounds.height, widths: [360, 720] };
-  console.log(`mac: screen ${macArea.screenWidth}×${macArea.screenHeight}; phone: screen ${phoneArea.screenWidth}×${phoneArea.screenHeight}`);
+  console.log(`phone: screen ${phoneArea.screenWidth}×${phoneArea.screenHeight}`);
 } else {
-  console.log('Bezels: BEZELS not set or bezels not found — kept the existing MacBook and iPhone mockups.');
+  console.log('Bezels: the iPhone\'s bezel not found (BEZELS or PHONE_BEZEL) — kept the existing iPhone mockups.');
 }
 
 await writeFile(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
