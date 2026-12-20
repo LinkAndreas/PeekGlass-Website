@@ -209,4 +209,15 @@ export default {
     imprintDescription: 'PeekGlass의 법적 고지(Impressum): 독일 디지털 서비스법(DDG) 제5조에 따른 제공자 정보.',
     redirecting: '이동 중…',
   },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: '화면과 소리를 케이블로 실시간으로, 기기 모양 그대로의 윈도우에. 발표하고, 녹화하고, 공유하세요.',
+    connect: 'iPhone에 설치할 것이 없어요. Wi-Fi도 설정도 필요 없이, 이미 가진 케이블 하나면 돼요.',
+    captures: '⌘S나 ⌘R만 누르세요. 원하는 배경 위에 프레임을 씌운 스크린샷이나 녹화본이 슬라이드, 스토어 페이지, 게시물용으로 바로 완성돼요.',
+    frames: '제목 막대도, 군더더기도 없어요. iPhone이나 iPad를 실제 모양과 크기 그대로, 8가지 마감으로 보여 줘요.',
+    simpleTitle: '미러링을, 더 간단하게.',
+    simple: 'iPhone이나 iPad를 연결하면 바로 나타나요. 설정할 것도 없고, Mac 밖으로 나가는 것도 없어요.',
+    meta: '무료 · 계정 불필요 · 광고 없음',
+  },
 };
