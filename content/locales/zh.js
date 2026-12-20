@@ -209,4 +209,15 @@ export default {
     imprintDescription: 'PeekGlass 的法律声明（Impressum）：依据德国《数字服务法》（DDG）第 5 条提供的服务提供者信息。',
     redirecting: '正在跳转…',
   },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: '画面和声音，一根线实时呈现，窗口就是设备本来的形状。演示、录制、分享，随心所欲。',
+    connect: 'iPhone 上无需安装任何东西。无需 Wi-Fi，无需设置，只要一根你手边就有的线缆。',
+    captures: '按下 ⌘S 或 ⌘R，即可得到带边框的截屏或录制，放在你选择的背景上，直接用于幻灯片、商店页面和社交帖子。',
+    frames: '没有标题栏，没有多余的东西。iPhone 或 iPad 以真实的形状和尺寸呈现，八种外观颜色任选。',
+    simpleTitle: '镜像，从未如此简单。',
+    simple: '插上 iPhone 或 iPad，画面立刻呈现：无需设置，任何内容都不会离开你的 Mac。',
+    meta: '免费 · 无需账户 · 没有广告',
+  },
 };

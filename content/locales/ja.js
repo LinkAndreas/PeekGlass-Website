@@ -70,7 +70,7 @@ export default {
 
   captures: {
     eyebrow: 'キャプチャ',
-    title: '共有したくなるスクリーンショットを。',
+    title: '共有したくなる\u200bスクリーンショットを。',
     lede: '⌘Sでスクリーンショット、⌘Rで録画。キャプチャはウインドウの見た目そのまま。好きな背景の上に置くこともでき、スライドにもストアページにもSNSの投稿にもすぐに使えます。',
     ticks: [
       '<strong>背景：</strong>16種類のカラー、16種類のグラデーション、カスタムカラー、または自分のピクチャ。',
@@ -208,5 +208,16 @@ export default {
     imprintTitle: '法的表示（Impressum）',
     imprintDescription: 'PeekGlassの法的表示（Impressum）：ドイツデジタルサービス法（DDG）第5条に基づく提供者情報。',
     redirecting: 'リダイレクトしています…',
+  },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: '画面も音も、ケーブル1本でライブに。デバイスそのままの形のウインドウで、見せる、録る、共有する。',
+    connect: 'iPhoneへのインストールは不要。Wi-Fiも設定もいりません。手元にあるケーブルだけで始められます。',
+    captures: '⌘Sか⌘Rを押すだけ。好きな背景の上に、フレーム付きのスクリーンショットや録画を。スライドにもストアページにも投稿にもすぐ使えます。',
+    frames: 'タイトルバーも余計なものもなし。iPhoneやiPadを本物の形とサイズで、8種類の仕上げで表示します。',
+    simpleTitle: 'ミラーリングを、もっとシンプルに。',
+    simple: 'iPhoneやiPadをつなぐだけで、すぐに表示。設定は不要で、データがMacの外に出ることもありません。',
+    meta: '無料 · アカウント不要 · 広告なし',
   },
 };

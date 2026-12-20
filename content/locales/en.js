@@ -209,4 +209,15 @@ export default {
     imprintDescription: 'Legal notice (Impressum) for PeekGlass: provider information pursuant to § 5 DDG.',
     redirecting: 'Redirecting…',
   },
+
+  // Mac App Store screenshots (scripts/build-store-screenshots.mjs): the line under each headline.
+  store: {
+    mirror: 'Screen and sound, live over a cable, in a window shaped like your device. Present it, record it, share it.',
+    connect: 'Nothing to install on your iPhone. No Wi‑Fi, no setup: just the cable you already have.',
+    captures: 'Press ⌘S or ⌘R: a framed screenshot or recording on the background you choose, ready for slides, store pages and posts.',
+    frames: 'No title bar, no clutter. Your iPhone or iPad in its real shape and size, in eight finishes.',
+    simpleTitle: 'Mirroring, made simple.',
+    simple: 'Plug in your iPhone or iPad and there it is: nothing to set up, and nothing leaves your Mac.',
+    meta: 'Free · No account · No ads',
+  },
 };

@@ -1,18 +1,18 @@
 // Mac App Store screenshots (2880 × 1800) in every language, each telling one thing PeekGlass does:
 //
 //   1-mirror    the iPhone in front of a Mac that shows it in PeekGlass
-//   2-connect   plug in, unlock, there it is: the iPhone on a cable, and its window on the Mac
-//   3-captures  the Captures settings and the screenshot they make
+//   2-captures  the Captures settings and the screenshot they make
+//   3-connect   plug in, unlock, there it is: the iPhone on a cable, and its window on the Mac
 //   4-frames    the window is the device: iPad and iPhones in their finishes
-//   5-privacy   the icon, and what PeekGlass doesn't do
+//   5-simple    mirroring made simple: the icon, and what it takes (nothing)
 //
-// A headline and a line of explanation from the site's copy (content/locales) sit beside PeekGlass's
+// A headline from the site's copy and a line of explanation of its own (store in content/locales) sit beside PeekGlass's
 // real windows (content/screenshots/) and the hero's mock-ups (public/images/devices: run
 // `npm run images` with BEZELS or PHONE_BEZEL first). Written to store-screenshots/ (not committed);
 // upload them in App Store Connect.
 //
 //   npm run store
-//   ART=<folder> npm run store     on artwork instead of the site's light wallpaper: 1-mirror … 5-privacy
+//   ART=<folder> npm run store     on artwork instead of the site's light wallpaper: 1-mirror … 5-simple
 //                                  (.png, .jpeg or .webp) in that folder, 16:10 and without text (made
 //                                  with Nano Banana in Gemini)
 
@@ -70,16 +70,63 @@ function fit(parts, largest, max, most, bold) {
   return { size: 40, lines: parts.flatMap((part) => wrap(part, 40, max, bold)) };
 }
 
-/** A headline's parts: where the copy breaks it (<br>), else after each sentence ("Plug in. / That’s it."). */
-const headlineParts = (html) =>
-  /<br/.test(html) ? html.split(/<br[^>]*>/).map(plain).filter(Boolean) : plain(html).split(/(?<=[.!?])\s+/);
+/** The size at which `lines` fill `max` (the widest one), up to `largest`, in steps of 2. */
+const sizeFor = (lines, largest, max) => Math.min(largest, Math.floor(max / Math.max(...lines.map((l) => em(l, true))) / 2) * 2);
+
+/** `text` split into two lines between words, as evenly as it goes (none of them a lone short word). */
+function balanced(text) {
+  const words = text.split(' ');
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+    if (lines.some((l) => !l.includes(' ') && [...l].length < 6)) continue;
+    // A break after a comma or before a dash reads best: count it as a little narrower.
+    const natural = /[,，]$/.test(lines[0]) || /^[—–]/.test(lines[1]) || /[—–]$/.test(lines[0]);
+    const widest = Math.max(...lines.map((l) => em(l, true))) * (natural ? 0.85 : 1);
+    if (!best || widest < best.widest) best = { lines, widest };
+  }
+  return best?.lines;
+}
+
+/**
+ * A headline in one or two lines, as large as fits: its own lines (from the copy), or the whole of it
+ * on one line, or split evenly between words. Three lines only if two would set it too small.
+ */
+function fitHeadline(parts, largest, max) {
+  const whole = parts.join(cjk.test(parts.join('')) ? '' : ' ');
+  const options = [[whole]];
+  if (parts.length === 2) options.push(parts);
+  if (whole.includes(' ')) options.push(balanced(whole));
+  const best = options
+    .filter(Boolean)
+    .map((lines) => ({ lines, size: sizeFor(lines, largest, max) }))
+    .sort((a, b) => b.size - a.size)[0];
+  // The copy's own two lines ("Your iPhone. / Mirrored to your Mac.") unless they cost a lot of size.
+  if (parts.length === 2) {
+    const own = sizeFor(parts, largest, max);
+    if (own >= 84 && own >= best.size * 0.85) return { lines: parts, size: own };
+  }
+  if (best.size >= 84) return best;
+  return fit(parts, largest, max, 3, true);
+}
+
+/**
+ * A headline's parts: where the copy breaks it (<br>); else in Chinese and Japanese after a comma or at a
+ * zero-width space (a break hint), so lines don't split words; else after each sentence ("Plug in. / That’s it.").
+ */
+function headlineParts(html) {
+  if (/<br/.test(html)) return html.split(/<br[^>]*>/).map(plain).filter(Boolean);
+  const text = plain(html);
+  if (/[　-鿿]/.test(text)) return text.split(/(?<=[、，])|\u200b/).map((p) => p.trim()).filter(Boolean);
+  return text.split(/(?<=[.!?])\s+/);
+}
 
 /**
  * A headline with a line of explanation under it (and numbered steps, if given), as SVG: left-aligned
  * in a column at `x`, `column` wide, centered on `middle`, or centered on the canvas with `center`.
  */
-function copy({ title, lede, meta, steps = [], x = 200, column = 960, middle = height / 2, center = false, largest = 150 }) {
-  const head = fit(headlineParts(title), largest, column, 3, true);
+function copy({ title, lede, meta, steps = [], x = 200, column = 1020, middle = height / 2, center = false, largest = 150 }) {
+  const head = fitHeadline(headlineParts(title), largest, column);
   const sub = fit([plain(lede)], 60, column, 4, false);
   const headLead = Math.round(head.size * 1.1);
   const subLead = Math.round(sub.size * 1.38);
@@ -177,7 +224,7 @@ const phoneMockup = (lang) => path.join(mockups(lang), 'phone-inbox-720.webp');
 /** 1 — The iPhone in front of a MacBook that shows the same screen in PeekGlass. */
 async function mirroring(lang, t) {
   const mac = await scaled(path.join(mockups(lang), 'mac-dark-2200.webp'), { w: 1560 });
-  const macLeft = 1180;
+  const macLeft = 1270;
   const macTop = Math.round((height - mac.height) / 2) - 60;
   const box = devices.mac.screen;
   const screen = {
@@ -193,9 +240,9 @@ async function mirroring(lang, t) {
     [
       ...placed(mac, macLeft, macTop, { radius: 40, blur: 50, opacity: 0.22, dy: 40 }),
       { input: window.data, left: Math.round(screen.left + screen.width * 0.38 - window.width / 2), top: Math.round(screen.top + screen.height * 0.1) },
-      ...placed(phone, 2280, height - phone.height - 60, { radius: phone.width * 0.17, blur: 36, opacity: 0.4, dy: 34 }),
+      ...placed(phone, 2330, height - phone.height - 60, { radius: phone.width * 0.17, blur: 36, opacity: 0.4, dy: 34 }),
     ],
-    copy({ title: t.hero.title, lede: t.meta.ogDescription, column: 900 }),
+    copy({ title: t.hero.title, lede: t.store.mirror }),
   );
 }
 
@@ -229,13 +276,13 @@ async function connecting(lang, t) {
     <path d="${route}" fill="none" stroke="#fdfcfd" stroke-width="24" stroke-linecap="round"/>
     <rect x="${px - 30}" y="${py - 14}" width="60" height="100" rx="18" fill="#f5f3f6" stroke="#cbc5cf" stroke-width="4"/>`;
   return compose(
-    '2-connect',
+    '3-connect',
     [
       { input: svg(cable), left: 0, top: 0 },
       ...placed({ data: desk, ...mac }, mac.left, mac.top, { radius: 36, blur: 46, opacity: 0.3, dy: 36 }),
       ...placed(phone, phoneLeft, phoneTop, { radius: phone.width * 0.17, blur: 36, opacity: 0.34, dy: 30 }),
     ],
-    copy({ title: t.how.title, lede: t.how.lede, steps: t.how.steps.map((s) => s.title), column: 960 }),
+    copy({ title: t.how.title, lede: t.store.connect, steps: t.how.steps.map((s) => s.title) }),
   );
 }
 
@@ -267,13 +314,13 @@ async function capturing(lang, t) {
   const arrow = `<path d="M ${start.x} ${start.y} C ${start.x} ${end.y - 40}, ${end.x - 200} ${end.y}, ${end.x} ${end.y}" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round"/>
     <path d="M ${end.x - 36} ${end.y - 34} L ${end.x} ${end.y} L ${end.x - 36} ${end.y + 34}" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
   return compose(
-    '3-captures',
+    '2-captures',
     [
       ...placed(settings, settingsLeft, settingsTop, { radius: 24, blur: 40, opacity: 0.22, dy: 28 }),
       { input: svg(arrow), left: 0, top: 0 },
       ...placed({ data: result, ...card }, resultLeft, resultTop, { radius: 34, blur: 44, opacity: 0.32, dy: 34 }),
     ],
-    copy({ title: t.captures.title, lede: t.captures.ticks[1], column: 900 }),
+    copy({ title: t.captures.title, lede: t.store.captures }),
   );
 }
 
@@ -285,31 +332,31 @@ async function framing(lang, t) {
   return compose(
     '4-frames',
     [
-      ...placed(ipad, 1660, (height - ipad.height) / 2, { radius: 70, blur: 46, opacity: 0.26, dy: 34 }),
-      ...placed(orange, 1220, height - orange.height - 130, { radius: orange.width * 0.16, blur: 36, opacity: 0.32, dy: 30 }),
-      ...placed(lavender, 1540, height - lavender.height - 70, { radius: lavender.width * 0.16, blur: 40, opacity: 0.34, dy: 34 }),
+      ...placed(ipad, 1720, (height - ipad.height) / 2, { radius: 70, blur: 46, opacity: 0.26, dy: 34 }),
+      ...placed(orange, 1290, height - orange.height - 130, { radius: orange.width * 0.16, blur: 36, opacity: 0.32, dy: 30 }),
+      ...placed(lavender, 1600, height - lavender.height - 70, { radius: lavender.width * 0.16, blur: 40, opacity: 0.34, dy: 34 }),
     ],
-    copy({ title: t.frames.title, lede: t.frames.ticks[1], column: 880 }),
+    copy({ title: t.frames.title, lede: t.store.frames }),
   );
 }
 
-/** 5 — The icon, and what PeekGlass doesn't do: no internet, no account, nothing on the iPhone. */
-async function trusting(lang, t) {
+/** 5 — Mirroring made simple: the icon, and what it takes (nothing). */
+async function simple(lang, t) {
   const size = 440;
   const icon = await sharp(path.join(root, 'content/brand/icon-rounded.png')).resize(size).png().toBuffer();
   return compose(
-    '5-privacy',
+    '5-simple',
     placed({ data: icon, width: size, height: size }, (width - size) / 2, 280, { radius: size * 0.22, blur: 40, opacity: 0.3, dy: 30 }),
-    copy({ title: t.privacy.title, lede: t.privacy.lede, meta: t.hero.meta, center: true, column: 2200, middle: 1150, largest: 130 }),
+    copy({ title: t.store.simpleTitle, lede: t.store.simple, meta: t.store.meta, center: true, column: 2100, middle: 1150, largest: 140 }),
   );
 }
 
 const shots = [
   ['1-mirror', mirroring],
-  ['2-connect', connecting],
-  ['3-captures', capturing],
+  ['2-captures', capturing],
+  ['3-connect', connecting],
   ['4-frames', framing],
-  ['5-privacy', trusting],
+  ['5-simple', simple],
 ];
 for (const { code } of site.languages) {
   const t = (await import(`../content/locales/${code}.js`)).default;
