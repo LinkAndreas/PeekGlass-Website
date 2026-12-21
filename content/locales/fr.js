@@ -5,7 +5,7 @@
 export default {
   meta: {
     title: 'PeekGlass — Recopie ton iPhone ou ton iPad sur ton Mac',
-    alternateName: 'PeekGlass: iPhone Mirror',
+    alternateName: 'PeekGlass : Recopie d’écran',
     description:
       'Recopie un iPhone ou un iPad sur ton Mac via USB, dans un cadre fidèle à l’appareil. Réalise des captures d’écran et des enregistrements prêts à présenter, avec arrière-plan, marge et ombre. Gratuit, sans compte, et rien ne quitte ton Mac.',
     ogTitle: 'PeekGlass — Ton iPhone, sur ton Mac',

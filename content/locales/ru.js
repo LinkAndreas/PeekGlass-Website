@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — экран iPhone или iPad на твоём Mac',
-    alternateName: 'PeekGlass: видеоповтор iPhone',
+    alternateName: 'PeekGlass: трансляция экрана',
     description:
       'Выведи экран iPhone или iPad на Mac по USB — в реалистичной рамке устройства. Делай снимки экрана и записи с фоном, отступами и тенью, готовые для презентации. Бесплатно, без учётной записи, и ничего не покидает твой Mac.',
     ogTitle: 'PeekGlass — твой iPhone на твоём Mac',

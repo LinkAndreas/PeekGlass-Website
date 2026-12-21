@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — Mirror Your iPhone or iPad on Your Mac',
-    alternateName: 'PeekGlass: iPhone Mirror',
+    alternateName: 'PeekGlass: Phone Mirror',
     description:
       'Mirror an iPhone or iPad on your Mac over USB, inside a realistic device frame. Take presentation-ready screenshots and recordings with backgrounds, padding and shadow. Free, no account, nothing leaves your Mac.',
     ogTitle: 'PeekGlass — Your iPhone, on your Mac',

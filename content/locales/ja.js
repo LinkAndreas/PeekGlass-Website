@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — iPhoneやiPadをMacにミラーリング',
-    alternateName: 'PeekGlass：iPhoneミラーリング',
+    alternateName: 'PeekGlass：画面ミラーリング',
     description:
       'iPhoneやiPadの画面をUSBでMacにミラーリングし、本物そっくりのデバイスフレームに収めて表示します。背景、余白、影を付けて、プレゼンにそのまま使えるスクリーンショットや録画を作成。無料で、アカウントは不要。データがMacの外に出ることはありません。',
     ogTitle: 'PeekGlass — あなたのiPhoneを、Macに',

@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass – Duplica il tuo iPhone o iPad sul Mac',
-    alternateName: 'PeekGlass: iPhone Mirror',
+    alternateName: 'PeekGlass: Duplica lo schermo',
     description:
       'Duplica un iPhone o un iPad sul Mac via USB, dentro una cornice realistica. Crea istantanee e registrazioni pronte per una presentazione, con sfondo, margine e ombra. Gratuito, senza account, e nulla lascia il tuo Mac.',
     ogTitle: 'PeekGlass – Il tuo iPhone, sul tuo Mac',

@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — Espelhe seu iPhone ou iPad no Mac',
-    alternateName: 'PeekGlass: iPhone Mirror',
+    alternateName: 'PeekGlass: Espelhar tela',
     description:
       'Espelhe um iPhone ou iPad no Mac via USB, dentro de uma moldura realista. Faça capturas de tela e gravações prontas para apresentar, com fundo, margem e sombra. Gratuito, sem conta, e nada sai do seu Mac.',
     ogTitle: 'PeekGlass — Seu iPhone, no seu Mac',
