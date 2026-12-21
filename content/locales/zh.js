@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — 在 Mac 上镜像你的 iPhone 或 iPad',
-    alternateName: 'PeekGlass：iPhone 镜像',
+    alternateName: 'PeekGlass：投屏与录屏',
     description:
       '通过 USB 将 iPhone 或 iPad 镜像到 Mac，并显示在逼真的设备边框中。为截屏和录制内容加上背景、边距和投影，直接用于演示。免费、无需账户，所有内容都不会离开你的 Mac。',
     ogTitle: 'PeekGlass — 你的 iPhone，就在 Mac 上',

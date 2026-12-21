@@ -4,7 +4,7 @@
 export default {
   meta: {
     title: 'PeekGlass — iPhone 또는 iPad를 Mac에서 미러링하세요',
-    alternateName: 'PeekGlass: iPhone 미러링',
+    alternateName: 'PeekGlass: 화면 미러링',
     description:
       'USB로 연결한 iPhone 또는 iPad를 실물 같은 기기 프레임에 담아 Mac에서 미러링하세요. 배경, 여백, 그림자를 더해 프레젠테이션에 바로 쓸 수 있는 스크린샷과 녹화본을 만들 수 있어요. 무료이고 계정이 필요 없으며, 어떤 데이터도 Mac 밖으로 나가지 않아요.',
     ogTitle: 'PeekGlass — 내 iPhone을 Mac에서',
