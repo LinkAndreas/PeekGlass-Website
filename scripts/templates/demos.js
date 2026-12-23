@@ -205,7 +205,7 @@ export function frameStudio(lang, t) {
 /** Captures: pick a background, padding, shadow and aspect ratio, then take the screenshot. */
 export function captureStudio(lang, t) {
   const date = demoDate(lang);
-  const saved = app(lang, 'notice.savedTo').replace('%@', t.studio.pictures);
+  const saved = app(lang, 'notice.savedTo').replace('%@', t.studio.desktop);
   return `<div class="shot" data-shot data-bg="sunset" data-aspect="fit">
             <div class="shot__view">
               <div class="shot__stage" aria-hidden="true">

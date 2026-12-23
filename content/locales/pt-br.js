@@ -75,7 +75,7 @@ export default {
     ticks: [
       '<strong>Fundos:</strong> 16 cores, 16 gradientes, uma cor só sua ou sua própria imagem.',
       '<strong>Margem, sombra e proporção</strong> — quadrado, 4:5, 16:9 ou 9:16 — com pré-visualização ao vivo.',
-      '<strong>Gravações em HEVC,</strong> com fundo transparente quando você mantém a moldura.',
+      '<strong>Gravações em MP4 ou MOV.</strong> O MP4 é reproduzido em quase todo lugar; o MOV mantém o fundo transparente ao redor da moldura.',
     ],
   },
 
@@ -136,7 +136,7 @@ export default {
     lede: 'O PeekGlass não coleta nada e não envia nada. Ele nem sequer se conecta à internet.',
     pillars: [
       { title: 'Só no seu Mac', body: 'A imagem vai pelo cabo, direto para o PeekGlass. Capturas de tela e gravações são salvas só onde você escolher.' },
-      { title: 'Na App Sandbox', body: 'O PeekGlass só acessa o aparelho, suas pastas Imagens e Filmes e as pastas que você mesmo escolher.' },
+      { title: 'Na App Sandbox', body: 'O PeekGlass só acessa o aparelho, suas pastas Imagens e Filmes, a Mesa depois que você permitir e as pastas que você mesmo escolher.' },
       { title: 'Sem conta, sem rastreamento', body: 'Sem cadastro, sem análises, sem anúncios. É só conectar e usar.' },
     ],
     link: 'Ler a Política de Privacidade',
@@ -150,7 +150,7 @@ export default {
 
   studio: {
     device: 'Aparelho',
-    pictures: 'Imagens',
+    desktop: 'Mesa',
   },
 
   faq: {
@@ -161,7 +161,7 @@ export default {
       { q: 'Funciona por Wi-Fi?', a: 'Não, o PeekGlass precisa de um cabo USB. Assim a imagem fica nítida e fluida, e nada passa por uma rede. Se nada aparecer, tente outro cabo: alguns só carregam.' },
       { q: 'Com quais aparelhos ele funciona?', a: 'Com iPhone e iPad, cada um na sua moldura: do iPhone SE ao iPhone 18 Pro, os iPads e o iPhone Duo. O Mac precisa do macOS 27 ou posterior.' },
       { q: 'Por que o PeekGlass pede acesso à câmera e ao microfone?', a: 'O macOS entrega a imagem de um aparelho conectado como a de uma câmera, então o PeekGlass pede acesso à câmera na configuração. O som chega como o de um microfone, e o PeekGlass só pede essa permissão na primeira vez que o som toca. Se você recusar, continua vendo tudo. Ele nunca liga a câmera nem o microfone do seu Mac.' },
-      { q: 'Onde ficam minhas capturas e gravações?', a: 'As capturas de tela são salvas na pasta Imagens e copiadas para a área de transferência; as gravações vão para Filmes. Em Ajustes › Salvamento, você pode escolher qualquer outra pasta.' },
+      { q: 'Onde ficam minhas capturas e gravações?', a: 'As duas são salvas na Mesa; as capturas de tela também são copiadas para a área de transferência. O PeekGlass pede acesso à Mesa uma única vez. Se você não permitir, as capturas vão para Imagens e as gravações para Filmes. Em Ajustes › Salvamento, você pode escolher qualquer outra pasta.' },
       { q: 'O PeekGlass é gratuito mesmo?', a: 'Sim. Sem preço, sem compras dentro do app, sem anúncios e sem conta. O PeekGlass também é open source: o código está <a href="{source}">no GitHub</a>.' },
       { q: 'Posso obtê-lo sem a App Store?', a: 'Sim: o download direto é o mesmo app, autenticado pela Apple. Só a versão da App Store se atualiza sozinha; com o download direto, você mesmo instala as novas versões.' },
     ],
