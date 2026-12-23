@@ -75,7 +75,7 @@ export default {
     ticks: [
       '<strong>Sfondi:</strong> 16 colori, 16 sfumature, un colore a tua scelta o una tua immagine.',
       '<strong>Margine, ombra e proporzioni</strong> – quadrato, 4:5, 16:9 o 9:16 – con anteprima dal vivo.',
-      '<strong>Registrazioni in HEVC,</strong> con sfondo trasparente se mantieni la cornice.',
+      '<strong>Registrazioni in MP4 o MOV.</strong> MP4 si riproduce quasi ovunque; MOV mantiene lo sfondo trasparente intorno alla cornice.',
     ],
   },
 
@@ -136,7 +136,7 @@ export default {
     lede: 'PeekGlass non raccoglie nulla e non invia nulla. Non si connette mai a internet.',
     pillars: [
       { title: 'Solo sul tuo Mac', body: 'L’immagine viaggia lungo il cavo, dritta a PeekGlass. Istantanee e registrazioni vengono salvate solo dove decidi tu.' },
-      { title: 'In App Sandbox', body: 'PeekGlass può accedere solo al dispositivo, alle cartelle Immagini e Filmati e alle cartelle che scegli tu.' },
+      { title: 'In App Sandbox', body: 'PeekGlass può accedere solo al dispositivo, alle cartelle Immagini e Filmati, alla Scrivania dopo il tuo consenso e alle cartelle che scegli tu.' },
       { title: 'Nessun account, nessun tracciamento', body: 'Nessuna iscrizione, nessuna analisi, nessuna pubblicità. Collega e via.' },
     ],
     link: 'Leggi l’informativa sulla privacy',
@@ -150,7 +150,7 @@ export default {
 
   studio: {
     device: 'Dispositivo',
-    pictures: 'Immagini',
+    desktop: 'Scrivania',
   },
 
   faq: {
@@ -161,7 +161,7 @@ export default {
       { q: 'Funziona via Wi-Fi?', a: 'No, PeekGlass ha bisogno di un cavo USB. Così l’immagine resta nitida e fluida, e niente passa da una rete. Se non compare nulla, prova un altro cavo: alcuni servono solo a ricaricare.' },
       { q: 'Con quali dispositivi funziona?', a: 'Con iPhone e iPad, ognuno nella sua cornice: da iPhone SE a iPhone 18 Pro, gli iPad e iPhone Duo. Sul Mac serve macOS 27 o versione successiva.' },
       { q: 'Perché PeekGlass chiede l’accesso a fotocamera e microfono?', a: 'macOS fornisce l’immagine di un dispositivo collegato come quella di una fotocamera, quindi PeekGlass ti chiede l’accesso alla fotocamera durante la configurazione. L’audio arriva come quello di un microfono, e PeekGlass lo chiede solo la prima volta che viene riprodotto. Se rifiuti, vedi comunque tutto. Non accende mai la fotocamera né il microfono del Mac.' },
-      { q: 'Dove finiscono istantanee e registrazioni?', a: 'Le istantanee vengono salvate nella cartella Immagini e copiate negli appunti; le registrazioni vanno in Filmati. In Impostazioni › Salvataggio puoi scegliere qualsiasi altra cartella.' },
+      { q: 'Dove finiscono istantanee e registrazioni?', a: 'Entrambe vengono salvate sulla Scrivania; le istantanee vengono anche copiate negli appunti. PeekGlass chiede una sola volta l’accesso alla Scrivania. Se non lo consenti, le istantanee vanno in Immagini e le registrazioni in Filmati. In Impostazioni › Salvataggio puoi scegliere qualsiasi altra cartella.' },
       { q: 'PeekGlass è davvero gratis?', a: 'Sì. Nessun prezzo, nessun acquisto in-app, nessuna pubblicità e nessun account. PeekGlass è anche open source: il codice è <a href="{source}">su GitHub</a>.' },
       { q: 'Posso averlo senza App Store?', a: 'Sì: il download diretto è la stessa app, autenticata da Apple. Solo la versione dell’App Store si aggiorna da sola; con il download diretto installi tu le nuove versioni.' },
     ],

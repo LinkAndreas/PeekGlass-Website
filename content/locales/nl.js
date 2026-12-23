@@ -75,7 +75,7 @@ export default {
     ticks: [
       '<strong>Achtergronden:</strong> 16 kleuren, 16 verlopen, een eigen kleur of je eigen afbeelding.',
       '<strong>Marge, slagschaduw en beeldverhouding</strong> – vierkant, 4:5, 16:9 of 9:16 – met een live voorvertoning.',
-      '<strong>Video-opnamen in HEVC,</strong> met een transparante achtergrond als je het kader behoudt.',
+      '<strong>Video-opnamen in MP4 of MOV.</strong> MP4 speelt bijna overal af; MOV behoudt de transparante achtergrond rond het kader.',
     ],
   },
 
@@ -136,7 +136,7 @@ export default {
     lede: 'PeekGlass verzamelt niets en verstuurt niets. De app maakt helemaal geen verbinding met het internet.',
     pillars: [
       { title: 'Alleen op je Mac', body: 'Het beeld gaat via de kabel rechtstreeks naar PeekGlass. Schermafbeeldingen en opnamen worden alleen bewaard waar jij dat wilt.' },
-      { title: 'In de App Sandbox', body: 'PeekGlass heeft alleen toegang tot het apparaat, je mappen Afbeeldingen en Films, en mappen die je zelf kiest.' },
+      { title: 'In de App Sandbox', body: 'PeekGlass heeft alleen toegang tot het apparaat, je mappen Afbeeldingen en Films, je bureaublad zodra je dat toestaat, en mappen die je zelf kiest.' },
       { title: 'Geen account, geen tracking', body: 'Geen registratie, geen analyse, geen advertenties. Aansluiten en klaar.' },
     ],
     link: 'Lees het privacybeleid',
@@ -150,7 +150,7 @@ export default {
 
   studio: {
     device: 'Apparaat',
-    pictures: 'Afbeeldingen',
+    desktop: 'Bureaublad',
   },
 
   faq: {
@@ -161,7 +161,7 @@ export default {
       { q: 'Werkt het via wifi?', a: 'Nee, PeekGlass heeft een USB-kabel nodig. Zo blijft het beeld scherp en vloeiend, en gaat er niets over een netwerk. Verschijnt er niets? Probeer een andere kabel, want sommige laden alleen op.' },
       { q: 'Met welke apparaten werkt het?', a: 'Met iPhone en iPad, elk in een eigen rand: van iPhone SE tot iPhone 18 Pro, de iPads en iPhone Duo. Je Mac heeft macOS 27 of nieuwer nodig.' },
       { q: 'Waarom vraagt PeekGlass om de camera en microfoon?', a: 'macOS levert het beeld van een aangesloten apparaat zoals dat van een camera, dus vraagt PeekGlass bij het instellen om toegang tot de camera. Het geluid komt binnen zoals dat van een microfoon; daarom vraagt PeekGlass daar pas om de eerste keer dat er geluid klinkt. Zeg je nee, dan zie je nog steeds alles. De eigen camera en microfoon van je Mac zet het nooit aan.' },
-      { q: 'Waar komen mijn schermafbeeldingen en opnamen terecht?', a: 'Schermafbeeldingen worden bewaard in je map Afbeeldingen en naar het klembord gekopieerd; opnamen gaan naar Films. In Instellingen › Bewaren kun je elke andere map kiezen.' },
+      { q: 'Waar komen mijn schermafbeeldingen en opnamen terecht?', a: 'Beide worden op je bureaublad bewaard; schermafbeeldingen worden ook naar het klembord gekopieerd. PeekGlass vraagt één keer om toegang tot het bureaublad. Sta je dat niet toe, dan gaan schermafbeeldingen naar Afbeeldingen en opnamen naar Films. In Instellingen › Bewaren kun je elke andere map kiezen.' },
       { q: 'Is PeekGlass echt gratis?', a: 'Ja. Geen prijs, geen aankopen in de app, geen advertenties en geen account. PeekGlass is ook open source: de code staat <a href="{source}">op GitHub</a>.' },
       { q: 'Kan ik het ook zonder App Store krijgen?', a: 'Ja: de directe download is dezelfde app, door Apple genotariseerd. Alleen de App Store-versie werkt zichzelf bij; bij de directe download installeer je nieuwe versies zelf.' },
     ],

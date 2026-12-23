@@ -30,7 +30,7 @@ export const site = {
   },
 
   /** Effective date of the legal pages (ISO). Update whenever their text changes. */
-  legalEffectiveDate: '2026-12-06',
+  legalEffectiveDate: '2026-12-23',
 
   /**
    * Languages, in switcher order. The first is the default at the site root.
